@@ -1,0 +1,29 @@
+{
+  "observed": "2026-12-05T07:17:43",
+  "reason": "No live project training processes; 8 stale running configs and 1 nonzero exit. Original artifacts and statuses preserved. No checkpoint support; these cells restart from seed.",
+  "archived_run_ids": [
+    "20261205-005701-658406_HalfCheetah-v4_seed2_clip0.2_k10_full",
+    "20261205-005706-496736_HalfCheetah-v4_seed2_clip0.2_k20_full",
+    "20261205-011954-087290_Hopper-v4_seed0_clip0.2_k10_full",
+    "20261205-012015-526873_Hopper-v4_seed0_clip0.2_k20_full",
+    "20261205-015600-139941_Hopper-v4_seed1_clip0.2_k1_full",
+    "20261205-015605-792546_Hopper-v4_seed1_clip0.2_k3_full",
+    "20261205-020924-882874_Hopper-v4_seed1_clip0.2_k10_full",
+    "20261205-021545-400696_Hopper-v4_seed1_clip0.2_k20_full",
+    "20261205-022437-054152_Hopper-v4_seed2_clip0.2_k1_full"
+  ],
+  "verified_completed_run_ids": [
+    "20261205-003059-358848_HalfCheetah-v4_seed0_clip0.2_k1_full",
+    "20261205-003059-397805_HalfCheetah-v4_seed1_clip0.2_k1_full",
+    "20261205-003059-397805_HalfCheetah-v4_seed2_clip0.2_k1_full",
+    "20261205-003059-409807_HalfCheetah-v4_seed0_clip0.2_k10_full",
+    "20261205-003059-438184_HalfCheetah-v4_seed0_clip0.2_k20_full",
+    "20261205-003059-458181_HalfCheetah-v4_seed1_clip0.2_k20_full",
+    "20261205-003059-478182_HalfCheetah-v4_seed1_clip0.2_k10_full",
+    "20261205-003059-495187_HalfCheetah-v4_seed1_clip0.2_k3_full",
+    "20261205-003059-496183_HalfCheetah-v4_seed0_clip0.2_k3_full",
+    "20261205-005653-950963_HalfCheetah-v4_seed2_clip0.2_k3_full",
+    "20261205-010029-202823_Hopper-v4_seed0_clip0.2_k1_full",
+    "20261205-010052-259969_Hopper-v4_seed0_clip0.2_k3_full"
+  ]
+}

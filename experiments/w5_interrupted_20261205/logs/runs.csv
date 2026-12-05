@@ -1,0 +1,10 @@
+run_id,started,env,seed,variant,steps,actual_steps,updates,status,wall_time_s,return_code,git_commit_short
+20261205-005701-658406_HalfCheetah-v4_seed2_clip0.2_k10_full,2026-12-05T00:57:02,HalfCheetah-v4,2,clip0.2,1000000,,,running,,,a8176cf
+20261205-005706-496736_HalfCheetah-v4_seed2_clip0.2_k20_full,2026-12-05T00:57:07,HalfCheetah-v4,2,clip0.2,1000000,,,running,,,a8176cf
+20261205-011954-087290_Hopper-v4_seed0_clip0.2_k10_full,2026-12-05T01:19:55,Hopper-v4,0,clip0.2,1000000,,,running,,,a8176cf
+20261205-012015-526873_Hopper-v4_seed0_clip0.2_k20_full,2026-12-05T01:20:16,Hopper-v4,0,clip0.2,1000000,,,running,,,a8176cf
+20261205-015600-139941_Hopper-v4_seed1_clip0.2_k1_full,2026-12-05T01:56:01,Hopper-v4,1,clip0.2,1000000,,,running,,,a8176cf
+20261205-015605-792546_Hopper-v4_seed1_clip0.2_k3_full,2026-12-05T01:56:07,Hopper-v4,1,clip0.2,1000000,,,running,,,a8176cf
+20261205-020924-882874_Hopper-v4_seed1_clip0.2_k10_full,2026-12-05T02:09:26,Hopper-v4,1,clip0.2,1000000,,,failed,971.094,1073807364,a8176cf
+20261205-021545-400696_Hopper-v4_seed1_clip0.2_k20_full,2026-12-05T02:15:46,Hopper-v4,1,clip0.2,1000000,,,running,,,a8176cf
+20261205-022437-054152_Hopper-v4_seed2_clip0.2_k1_full,2026-12-05T02:24:39,Hopper-v4,2,clip0.2,1000000,,,running,,,a8176cf

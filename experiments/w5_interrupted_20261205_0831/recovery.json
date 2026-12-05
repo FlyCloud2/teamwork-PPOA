@@ -1,0 +1,35 @@
+{
+  "observed": "2026-12-05T16:19:47",
+  "reason": "No live project training processes. Windows System events 1074 and 13 document shutdown at 08:31 local time. Original incomplete artifacts preserved; no trainer checkpoint support, restart missing cells from original seeds.",
+  "archived_run_ids": [
+    "20261205-071826-504791_HalfCheetah-v4_seed2_clip0.2_k20_full",
+    "20261205-071826-532790_Hopper-v4_seed0_clip0.2_k20_full",
+    "20261205-071826-692686_Hopper-v4_seed1_clip0.2_k20_full",
+    "20261205-075301-842816_Hopper-v4_seed2_clip0.2_k3_full",
+    "20261205-075315-968261_Hopper-v4_seed2_clip0.2_k10_full",
+    "20261205-075707-776516_Hopper-v4_seed2_clip0.2_k20_full",
+    "20261205-080823-772700_Walker2d-v4_seed0_clip0.2_k1_full",
+    "20261205-081336-998232_Walker2d-v4_seed0_clip0.2_k3_full",
+    "20261205-081347-871882_Walker2d-v4_seed0_clip0.2_k10_full"
+  ],
+  "verified_completed_run_ids": [
+    "20261205-003059-358848_HalfCheetah-v4_seed0_clip0.2_k1_full",
+    "20261205-003059-397805_HalfCheetah-v4_seed1_clip0.2_k1_full",
+    "20261205-003059-397805_HalfCheetah-v4_seed2_clip0.2_k1_full",
+    "20261205-003059-409807_HalfCheetah-v4_seed0_clip0.2_k10_full",
+    "20261205-003059-438184_HalfCheetah-v4_seed0_clip0.2_k20_full",
+    "20261205-003059-458181_HalfCheetah-v4_seed1_clip0.2_k20_full",
+    "20261205-003059-478182_HalfCheetah-v4_seed1_clip0.2_k10_full",
+    "20261205-003059-495187_HalfCheetah-v4_seed1_clip0.2_k3_full",
+    "20261205-003059-496183_HalfCheetah-v4_seed0_clip0.2_k3_full",
+    "20261205-005653-950963_HalfCheetah-v4_seed2_clip0.2_k3_full",
+    "20261205-010029-202823_Hopper-v4_seed0_clip0.2_k1_full",
+    "20261205-010052-259969_Hopper-v4_seed0_clip0.2_k3_full",
+    "20261205-071826-381463_Hopper-v4_seed0_clip0.2_k10_full",
+    "20261205-071826-467793_HalfCheetah-v4_seed2_clip0.2_k10_full",
+    "20261205-071826-647979_Hopper-v4_seed1_clip0.2_k1_full",
+    "20261205-071826-651975_Hopper-v4_seed1_clip0.2_k3_full",
+    "20261205-071826-659977_Hopper-v4_seed2_clip0.2_k1_full",
+    "20261205-071826-700688_Hopper-v4_seed1_clip0.2_k10_full"
+  ]
+}

@@ -1,0 +1,10 @@
+run_id,started,env,seed,variant,steps,actual_steps,updates,status,wall_time_s,return_code,git_commit_short
+20261205-071826-504791_HalfCheetah-v4_seed2_clip0.2_k20_full,2026-12-05T07:18:27,HalfCheetah-v4,2,clip0.2,1000000,,,failed,4353.609,1073807364,a8176cf
+20261205-071826-532790_Hopper-v4_seed0_clip0.2_k20_full,2026-12-05T07:18:27,Hopper-v4,0,clip0.2,1000000,,,failed,4354.609,1073807364,a8176cf
+20261205-071826-692686_Hopper-v4_seed1_clip0.2_k20_full,2026-12-05T07:18:28,Hopper-v4,1,clip0.2,1000000,,,running,,,a8176cf
+20261205-075301-842816_Hopper-v4_seed2_clip0.2_k3_full,2026-12-05T07:53:02,Hopper-v4,2,clip0.2,1000000,,,running,,,a8176cf
+20261205-075315-968261_Hopper-v4_seed2_clip0.2_k10_full,2026-12-05T07:53:39,Hopper-v4,2,clip0.2,1000000,,,running,,,a8176cf
+20261205-075707-776516_Hopper-v4_seed2_clip0.2_k20_full,2026-12-05T07:57:08,Hopper-v4,2,clip0.2,1000000,,,running,,,a8176cf
+20261205-080823-772700_Walker2d-v4_seed0_clip0.2_k1_full,2026-12-05T08:08:24,Walker2d-v4,0,clip0.2,1000000,,,failed,1354.75,1073807364,a8176cf
+20261205-081336-998232_Walker2d-v4_seed0_clip0.2_k3_full,2026-12-05T08:13:38,Walker2d-v4,0,clip0.2,1000000,,,running,,,a8176cf
+20261205-081347-871882_Walker2d-v4_seed0_clip0.2_k10_full,2026-12-05T08:13:48,Walker2d-v4,0,clip0.2,1000000,,,running,,,a8176cf

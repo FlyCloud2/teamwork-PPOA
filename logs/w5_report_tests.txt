@@ -1,0 +1,25 @@
+test_a_job_count_above_the_cell_count_is_refused (test_w5.MatrixTests) ... usage: python.exe -m unittest [-h] [--epochs EPOCHS [EPOCHS ...]]
+                              [--jobs JOBS] [--threads THREADS] [--dry-run]
+                              [--verify-existing] [--output-root OUTPUT_ROOT]
+python.exe -m unittest: error: --jobs must be between 1 and 36
+ok
+test_dry_run_writes_nothing (test_w5.MatrixTests) ... ok
+test_epochs_are_sorted_and_de_duplicated (test_w5.MatrixTests) ... ok
+test_every_command_sets_the_epoch_count_and_its_label (test_w5.MatrixTests) ... ok
+test_matrix_covers_every_cell_exactly_once (test_w5.MatrixTests) ... ok
+test_incomplete_summary_is_marked_incomplete (test_w5.SummaryTests) ... ok
+test_missing_arm_in_every_environment_is_incomplete (test_w5.SummaryTests) ... ok
+test_problems_never_produce_a_complete_summary (test_w5.SummaryTests) ... ok
+test_ranking_is_best_to_worst_by_mean (test_w5.SummaryTests) ... ok
+test_a_missing_cell_is_rejected (test_w5.VerifyTests) ... ok
+test_a_second_factor_is_rejected (test_w5.VerifyTests) ... ok
+test_a_two_arm_subset_is_not_a_sweep (test_w5.VerifyTests) ... ok
+test_complete_sweep_passes (test_w5.VerifyTests) ... ok
+test_report_uses_verified_evidence_and_preserves_other_sections (test_w5.VerifyTests) ... ok
+test_summary_rejects_individually_valid_but_mixed_platform_runs (test_w5.VerifyTests) ... ok
+test_training_source_drift_is_rejected (test_w5.VerifyTests) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 16.061s
+
+OK

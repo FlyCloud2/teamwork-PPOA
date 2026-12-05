@@ -1,0 +1,2 @@
+global_step,episode_return,episode_length,policy_loss,value_loss,entropy,approx_kl,clipfrac,explained_variance,learning_rate,wall_time_s
+2048,10.897825241088867,14.0,-0.01852589100599289,0.45433834195137024,4.253793716430664,0.00263267382979393,0.001953125,0.07248824834823608,0.0003,11.784

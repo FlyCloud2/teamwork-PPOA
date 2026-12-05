@@ -1,0 +1,8 @@
+{
+    "started":  "2026-12-05T07:18:23.1483153+08:00",
+    "updated":  "2026-12-05T08:31:03.8197452+08:00",
+    "stage":  "training_failed",
+    "return_code":  1,
+    "jobs":  9,
+    "evidence_root":  "experiments/w5"
+}
