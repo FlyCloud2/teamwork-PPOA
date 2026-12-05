@@ -47,6 +47,21 @@ c2_matrix:
   jobs: 9                       # 本机 20 逻辑核，每个进程 1 个 OMP 线程
   threads: 1
 
+# W5 的 K 扫描矩阵：单因子扩展，因跨机与 PyTorch 构建差异在独立目录重跑全部 36 次。
+kscan_matrix:
+  factor: update_epochs
+  arms: [1, 3, 10, 20]
+  variant: clip0.2
+  envs: [HalfCheetah-v4, Hopper-v4, Walker2d-v4]
+  seeds: [0, 1, 2]
+  total_timesteps: 1000000
+  label_pattern: "k{epochs}"
+  output_root: experiments/w5
+  jobs: 9
+  threads: 1
+  manifest: experiments/w5/logs/w5_extension.json
+  summary: logs/w5_extension_summary.json
+
 # 论文 Table 1 的原始数字（7 任务、归一化分数）单独放在一个机器可读文件里，
 # 由 scripts/make_table.py 读取；任何脚本都不内嵌这些数字。
 paper_reference: configs/paper_table1.json

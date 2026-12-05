@@ -146,7 +146,8 @@ class SelectionTests(unittest.TestCase):
     def test_tail_metric_ignores_nan_rows(self):
         with tempfile.TemporaryDirectory() as directory:
             path = write_run(directory, "Hopper-v4", 0)
-            rows = list(csv.DictReader((path / "progress.csv").open(encoding="utf-8", newline="")))
+            with (path / "progress.csv").open(encoding="utf-8", newline="") as handle:
+                rows = list(csv.DictReader(handle))
             rows[1]["episode_return"] = "nan"
             with (path / "progress.csv").open("w", encoding="utf-8", newline="") as handle:
                 writer = csv.DictWriter(handle, fieldnames=PROGRESS_FIELDS)

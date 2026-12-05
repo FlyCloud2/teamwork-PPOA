@@ -5,10 +5,16 @@ Course project (teamwork-PPOA). We reproduce **Proximal Policy Optimization**
 and we ask whether the paper's central claim about *which surrogate objective works*
 survives our own measurements.
 
-> **Status: W5 K sweep running (2026-12-05).** All 36 cells are being trained
-> afresh in `experiments/w5/` because this host and PyTorch build differ from W4.
-> K ∈ {1, 3, 10, 20}, 3 tasks × 3 seeds, exactly 1M steps per run.
-> W3 delivered C1: 27 runs of
+> **Status: W5 K sweep completed and verified (2026-12-05, 36/36 runs in `experiments/w5/`).**
+> Because this host and PyTorch build differ from W4, all 36 cells across
+> K ∈ {1, 3, 10, 20} × 3 tasks × 3 seeds × 1M steps were trained afresh in
+> `experiments/w5/` and verified (`experiments/w5/logs/w5_extension.json`).
+> Descriptive results: HalfCheetah-v4 and Walker2d-v4 peak at K = 10, whereas
+> Hopper-v4 peaks at K = 20; K = 20 exceeds K = 10 in 1/3 task means and 5/9
+> paired seeds, while raising `clipfrac` to 10%–30% and collapsing entropy to
+> negative values, so no universal optimal K is established.
+>
+> Earlier milestones: W3 delivered C1: 27 runs of
 > `clip0.2` / `adaptiveKL` / `noclip` across 3 environments x 3 seeds x 1,000,000
 > steps plus 18 controlled runs with a bounded beta. Verdict: clipping beats both
 > alternatives, but the middle position could not be tested - all three beta
@@ -19,8 +25,9 @@ survives our own measurements.
 > i.e. the clipping band is almost never entered, which is why the paper's default
 > K = 10 is not incidental. `scripts/make_table.py` now emits the Paper-vs-Ours
 > tables from the committed runs. See the [C1 evidence](w3_c1.md),
-> [C2 evidence](w4_c2.md), the generated [Paper vs Ours](paper_vs_ours.md) tables,
-> the [W2 baseline](w2_baseline.md) and the [report draft](report.md).
+> [C2 evidence](w4_c2.md), the [W5 K sweep](w5_extension.md), the generated
+> [Paper vs Ours](paper_vs_ours.md) tables, the [W2 baseline](w2_baseline.md)
+> and the [report draft](report.md).
 
 ## What the paper claims, and what we test
 
@@ -69,6 +76,14 @@ member pushes their own substantive commit before it.
 > The per-week execution checklist (what is due this week, weekly routine, milestones) is in `ROADMAP.md` (Chinese).
 
 > Dates assume the whole plan slipped by one week, so week 1 starts 11/02; each week still runs Monday 00:00 to Sunday 23:59. If the presentation date stays fixed at 12/12, weeks 6 and 7 have to be merged into 12/07 - 12/12.
+
+## Team
+
+| Member | GitHub | Student ID | Primary contributions (from repository & run logs) |
+|---|---|---|---|
+| 伍俊晔 | `FlyCloud2` | `2260032100` | Repository owner; W1 foundation, W4 C2 matrix and table automation, W5 sweep tooling and report updates |
+| Li minghan | `Emiya-ggb` | TBD | W2 full-scale baselines and upstream audit, W5 full 36-run K sweep and automation fixes |
+| 张崇彬 | `3274378280zcb-dotcom` | `2260032166` | W3 C1 main comparison (45 runs and adaptive KL penalty implementation), W5 repository hygiene and documentation sync |
 
 ## Quick start
 

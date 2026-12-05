@@ -111,3 +111,22 @@ The hidden supervisor records execution stages and builds artifacts only after
 the complete sweep passes verification.
 
 Human review/sign-off: pending.
+
+## 2026-12-05: W5 repository hygiene and documentation sync
+
+At 张崇彬's (2260032166) request, an AI assistant applied engineering hygiene
+fixes and synchronized the front-door project documentation after verifying the
+completed 36-run W5 sweep on `origin/main`:
+
+- updated `scripts/summarize_kscan.py` to record `evidence_root` relative to the
+  repository root when inside the repo, and regenerated
+  `logs/w5_extension_summary.json` so `evidence_root` is `"experiments/w5"`
+  instead of a host-specific absolute path;
+- closed the opened `progress.csv` handle in `tests/test_w4.py` using a context
+  manager to eliminate the `ResourceWarning`;
+- updated `README.md`, `docs/README.en.md`, `ROADMAP.md`, and `configs/base.yaml`
+  to reflect the completed W5 36/36 verification status, team roster, and K-scan
+  matrix configuration without editing `docs/report.md`, `src/`, or any raw run
+  artifacts.
+
+Human review/sign-off: pending.

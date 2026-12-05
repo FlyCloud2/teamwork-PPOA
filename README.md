@@ -2,16 +2,20 @@
 
 课程项目（teamwork-PPOA）。我们从论文本身复现近端策略优化（Proximal Policy Optimization，arXiv:1707.06347v2），而不是调用框架里现成的 `PPO()`；并且检验论文关于"三种代理目标里哪一种真正有效"的核心主张，能否在我们自己的测量中成立。
 
-> **状态：第 5 周（11/30 – 12/06），K 扫描正在执行。** 本机与 W4 的平台和 PyTorch
-> 构建不同，故在 `experiments/w5/` 同机完整重跑 K ∈ {1, 3, 10, 20} × 3 环境 ×
-> 3 种子共 36 次，不混入 W4 的运行。W3 的 C1 主对照
-> （27 次 + 18 次受控）裁决是**部分复现**：裁剪优于两端成立，中间那一档在我们的实现下
-> 退化、无法判定。W4 在同一台机器上补齐了 C2：`update_epochs` 1 与 10 × 3 环境 ×
-> 3 种子 × 100 万步共 18 次，**K = 10 在 3/3 环境、9/9 同种子对胜出**
+> **状态：第 5 周（11/30 – 12/06），W5 K 扫描 36/36 已全部完成并通过验收。** 因本机与 W4 的平台和
+> PyTorch 构建不同，W5 在 `experiments/w5/` 同机完整重跑 K ∈ {1, 3, 10, 20} × 3 环境 ×
+> 3 种子共 36 次，不混入 W4 的运行（`experiments/w5/logs/w5_extension.json` 状态为 `verified`）。
+> 描述性结果：HalfCheetah-v4 与 Walker2d-v4 均值最高为 K = 10，Hopper-v4 为 K = 20；
+> K = 20 在 1/3 个环境均值、5/9 个同种子对上超过 K = 10，同时伴随高裁剪率（10%–30%）与熵塌缩为负值，
+> 现有证据不足以确立普遍最优的 K。
+>
+> 历史阶段：W3 的 C1 主对照（27 次 + 18 次受控）裁决是**部分复现**：裁剪优于两端成立，
+> 中间那一档在我们的实现下退化、无法判定。W4 在同一台机器上补齐了 C2：`update_epochs` 1 与
+> 10 × 3 环境 × 3 种子 × 100 万步共 18 次，**K = 10 在 3/3 环境、9/9 同种子对胜出**
 > （+38%～+250%，墙钟约 1.4 倍）；末 50 次更新的诊断量显示 K = 1 时 `clipfrac` 全为
 > 0.000、裁剪机制几乎不触发，这解释了论文默认 K = 10 为什么不是随手定的。
-> 同时用 `scripts/make_table.py` 从 `runs/` 自动生成 Paper vs Ours 表。C1 结果见
-> [`docs/w3_c1.md`](docs/w3_c1.md)，C2 见 [`docs/w4_c2.md`](docs/w4_c2.md)，
+> 衍生表与图均由脚本从原始 CSV 自动生成：C1 结果见 [`docs/w3_c1.md`](docs/w3_c1.md)，
+> C2 见 [`docs/w4_c2.md`](docs/w4_c2.md)，W5 K 扫描见 [`docs/w5_extension.md`](docs/w5_extension.md)，
 > 生成的对比表见 [`docs/paper_vs_ours.md`](docs/paper_vs_ours.md)，基线见
 > [`docs/w2_baseline.md`](docs/w2_baseline.md)，报告初稿见
 > [`docs/report.md`](docs/report.md)。英文版见 [`docs/README.en.md`](docs/README.en.md)。
@@ -53,6 +57,14 @@ PPO 的贡献是一族代理目标：它不求解带约束的优化问题，也�
 > 更细的按周执行清单（本周待办、每周例行、里程碑）见 [`ROADMAP.md`](ROADMAP.md)。
 
 > 日期按"整体顺延一周"重排，第 1 周从 11/02 起算；每周窗口仍是周一 00:00 – 周日 23:59。若课程的展示日仍固定在 12/12，则最后两周（W6 / W7）需在 12/07 – 12/12 内合并完成，以课程通知为准。
+
+## 团队与分工
+
+| 成员 | GitHub 账号 | 学号 | 主要工作（按仓库与实验记录） |
+|---|---|---|---|
+| 伍俊晔 | `FlyCloud2` | `2260032100` | 仓库所有者；W1 仓库地基、W4 C2 矩阵与自动出表工具、W5 扫描工具与报告补充 |
+| Li minghan | `Emiya-ggb` | 待本人补充 | W2 全尺度基线与上游审计、W5 36 次 K 扫描同机完整重跑与自动化收尾 |
+| 张崇彬 | `3274378280zcb-dotcom` | `2260032166` | W3 C1 主对照（45 次训练与自适应 KL 罚项实现）、W5 仓库收口与文档同步 |
 
 ## 快速开始
 
@@ -133,11 +145,12 @@ scripts/run_c2.py              W4 的 C2 矩阵（K=1/10 × 3 环境 × 3 种子
 scripts/run_kscan.py           W5 的 K=1/3/10/20 扫描，拒绝跨平台复用
 scripts/summarize_kscan.py     W5 四档摘要，先校验单因子矩阵
 scripts/report_kscan.py        W5 结果页、逐种子溯源与报告 §3.4 自动生成
-scripts/verify_runs.py         检查步数、指标、配置、索引和冻结版本（--baseline / --c2）
+scripts/complete_w5.ps1        W5 后台训练与 make_all 串联执行脚本
+scripts/verify_runs.py         检查步数、指标、配置、索引和冻结版本（--baseline / --c2 / --kscan）
 scripts/evidence.py            共享的 run 选取与聚合（tail-10、末 50 次更新诊断量）
 scripts/plot.py                progress.csv -> PNG（图从不手画）
 scripts/plot_c1.py             C1 五变体对照：柱状图 + 学习曲线
-scripts/plot_c2.py             C2 两臂对照：柱状图 + 学习曲线
+scripts/plot_c2.py             C2 两臂与 W5 四档 K 扫描对照：柱状图 + 学习曲线
 scripts/summarize_c1.py        校验 45 个 C1 run -> logs/c1_summary.json
 scripts/summarize_c2.py        校验 18 个 C2 run -> logs/c2_summary.json
 scripts/summarize_baseline.py  完整 W2 run -> 可追溯摘要
@@ -149,13 +162,16 @@ configs/base.yaml              论文 Table 3 + 实验矩阵（作为记录，�
 configs/paper_table1.json      论文 Table 1 原值（机器可读，出表脚本读取）
 docs/setup.md                  装环境时真实踩过的坑
 docs/deviations.md             与论文的每一处差异
+docs/w2_baseline.md            W2 基线证据
 docs/w3_c1.md                  C1 的结果、裁决与局限（数字全部来自脚本）
 docs/w4_c2.md                  C2 的结果、裁决与局限（数字全部来自脚本）
+docs/w5_extension.md           W5 K 扫描结果、诊断量与逐种子溯源（由脚本生成）
 docs/paper_vs_ours.md          （生成）Paper vs Ours 表，勿手改
-docs/report.md                 报告初稿：setup 与 results 已写
+docs/report.md                 报告初稿：setup 与 results（含 W5）已写
 runs/                          提交进仓库的证据，一个 run 一个目录
 logs/runs.csv                  所有 run 的索引
-experiments/w5/                W5 独立 runs/、logs/runs.csv、验收清单和环境快照
+experiments/w5/                W5 独立 36 次完整 runs/、logs/runs.csv、验收清单和环境快照
+experiments/w5_interrupted_*/  W5 两次中断归档（保留现场记录，不计入正式结论）
 ```
 
 本仓库的代码与文字在 AI 助手辅助下起草；实验数值由本机实际 MuJoCo/PyTorch 训练产生。自动执行与人工复核的边界记录在 [`AI_USAGE.md`](AI_USAGE.md)，未获人工签名的内容不会冒称已由组员复核。

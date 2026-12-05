@@ -8,7 +8,7 @@
 | | |
 |---|---|
 | 今天 | 2026-12-05（周六） |
-| 当前周 | **W5：11/30 – 12/06**（K 扫描正在执行，完整重跑 36 次） |
+| 当前周 | **W5：11/30 – 12/06**（K 扫描 36/36 已全部完成并通过验收，衍生图表与摘要已生成） |
 | 周窗口 | 周一 00:00 – 周日 23:59（周检的统计口径就是这个窗口） |
 | 每周硬性要求 | 每人至少 1 条**已推送**的实质 commit；首行含学号 + 姓名 |
 | 分支策略 | 只推 `main`；本仓库规模不需要功能分支 |
@@ -111,6 +111,10 @@ W4 没有做的事：不跑 C3 的 K 扫描（W5 的事）；不重跑 C1（W3 �
 9 个中断目录及原索引、后台日志保留于 `experiments/w5_interrupted_20261205_0831/`。
 剩余 18 次已重新启动；不拼接部分轨迹，不修改种子、步数或训练源码。
 
+12/05 18:43 完成收工：第 3 批 18 次训练全部正常结束，36/36 通过 `verify_runs.py --kscan`
+（`experiments/w5/logs/w5_extension.json` 状态为 `verified`），后台流水线随后完成
+`make_all.py`（`logs/w5_execution.json` 记录 `stage: verified_artifacts_ready`）。
+
 - [x] `scripts/run_kscan.py`：K ∈ {1, 3, 10, 20} 的单因子矩阵。条件匹配时可复用 W4 的 K = 1、K = 10 共 18 个 run（本次未复用）
       （同机、同线程、同依赖；platform / threads / 精确 build 串逐字段比对，不一致就拒绝复用，不混着算）
 - [x] `scripts/verify_runs.py --kscan`：36 个 cell 的矩阵校验，除 `update_epochs` 外任何超参不同即失败
@@ -123,12 +127,12 @@ W4 没有做的事：不跑 C3 的 K 扫描（W5 的事）；不重跑 C1（W3 �
 - [x] 修复 Windows 上 Git 中文路径的 UTF-8 解码；摘要增加矩阵校验，W5 验收增加训练源码哈希一致性检查
 - [x] `make_all.py --kscan-root` 接入 W5 校验、摘要、四色图与 `report_kscan.py` 自动报告
 - [x] 完整回归 43 项通过（含实际短训练、Windows Git 编码、缺失扫描臂、混合平台、源码漂移、报告重建）；见 `logs/w5_tests.txt`
-- [ ] **12/05 执行**：`python scripts/run_kscan.py --jobs 9 --threads 1 --output-root experiments/w5`
-      → 同机完整 36 次，每次 1,000,000 步；待全部结束后勾选
-- [ ] 跑完验收：`python scripts/verify_runs.py --kscan --root experiments/w5`
+- [x] **12/05 执行**：`python scripts/run_kscan.py --jobs 9 --threads 1 --output-root experiments/w5`
+      → 同机完整 36 次，每次 1,000,000 步（18:43 全部结束）
+- [x] 跑完验收：`python scripts/verify_runs.py --kscan --root experiments/w5`
       → `python scripts/make_all.py --kscan-root experiments/w5`
-- [ ] 写 `docs/w5_extension.md`：一句话结论 + 图，对照论文 Table 3 的 K = 10 默认值
-- [ ] 补 `docs/deviations.md` 的 W5 段；把 `docs/report.md` §3.4 的 Extension 占位换成实测数字
+- [x] 生成 `docs/w5_extension.md`：一句话结论 + 四色图 + 诊断量 + 逐种子溯源
+- [x] 补 `docs/deviations.md` 的 W5 段；把 `docs/report.md` §3.4 的 Extension 占位换成实测数字
 
 动机（写报告时要用）：论文 Table 3 固定 K = 10 且从未消融；W4 已证明 K = 1 时 `clipfrac` 全为 0.000、
 `approx_kl` 低两个数量级。扫描要回答的是：K = 10 是不是一个承重的好默认值，加到 20 是继续变好还是开始反噬。

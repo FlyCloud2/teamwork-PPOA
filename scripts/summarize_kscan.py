@@ -83,7 +83,10 @@ def main(argv=None):
         except (OSError, ValueError, KeyError) as exc:
             problems.append(str(exc))
     summary = build_summary(per_env, problems, arms)
-    summary["evidence_root"] = str(root)
+    try:
+        summary["evidence_root"] = root.relative_to(REPO).as_posix()
+    except ValueError:
+        summary["evidence_root"] = root.as_posix()
     summary["run_ids"] = ids
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(summary, indent=2, ensure_ascii=False, allow_nan=False) + "\n",
