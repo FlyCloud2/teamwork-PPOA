@@ -150,3 +150,29 @@ both W6 controlled attribution sets on the W3 host under `experiments/w6/`:
   for the B-half).
 
 Human review/sign-off: pending.
+
+## 2026-12-07: v1.0 report integration and PDF
+
+At 伍俊晔's (2260032100) request an AI assistant integrated the W6 correction into the
+final report and prepared the v1.0 release:
+
+- made `scripts/make_table.py` prefer the W6 `adaptiveKL --label klfix` runs and
+  regenerated `docs/paper_vs_ours.md` and `logs/paper_vs_ours.json` from the
+  committed CSVs (the W3 KL arm is retained only as history);
+- extended `scripts/plot_w6.py` with the corrected three-arm comparison and the
+  fixed-KL learning curves (`figures/w6_klfix_three_arm.png`,
+  `figures/w6_klfix_curves.png`);
+- rewrote the W6-dependent sections of `docs/report.md` (Abstract, §3.5/§3.6,
+  §4.1–§4.6, §5, the new Conclusion, §7–§8), added the contribution table and
+  normalised the table/figure numbering;
+- added `scripts/build_report.py`, a small Markdown-to-PDF builder that prints via
+  Microsoft Edge, and generated `docs/report.pdf`; the intermediate HTML is not
+  committed;
+- synchronised `README.md`, `docs/README.en.md`, `docs/w3_c1.md`, `ROADMAP.md` and
+  this file; recorded the 44-test suite in `logs/w6_tests.txt`.
+
+No training run was re-executed for this pass and no raw artifact under `runs/`,
+`experiments/w5/` or `experiments/w6/` was modified. Every number in the rewritten
+report is read from the committed JSON/CSV evidence. The full 44-test suite passes
+in the pinned Python 3.10 environment (`Ran 44 tests ... OK`). Human review/sign-off
+of the final text remains pending and is not asserted here.

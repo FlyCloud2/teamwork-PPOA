@@ -5,29 +5,26 @@ Course project (teamwork-PPOA). We reproduce **Proximal Policy Optimization**
 and we ask whether the paper's central claim about *which surrogate objective works*
 survives our own measurements.
 
-> **Status: W5 K sweep completed and verified (2026-12-05, 36/36 runs in `experiments/w5/`).**
-> Because this host and PyTorch build differ from W4, all 36 cells across
-> K ∈ {1, 3, 10, 20} × 3 tasks × 3 seeds × 1M steps were trained afresh in
-> `experiments/w5/` and verified (`experiments/w5/logs/w5_extension.json`).
-> Descriptive results: HalfCheetah-v4 and Walker2d-v4 peak at K = 10, whereas
-> Hopper-v4 peaks at K = 20; K = 20 exceeds K = 10 in 1/3 task means and 5/9
-> paired seeds, while raising `clipfrac` to 10%–30% and collapsing entropy to
-> negative values, so no universal optimal K is established.
+> **Status: v1.0 (2026-12-07), W6 complete.** The repository now holds 129 full
+> 1,000,000-step runs: 66 in `runs/` (45 C1, 18 C2, 3 W2), 36 in `experiments/w5/`
+> and 27 in `experiments/w6/`.
 >
-> Earlier milestones: W3 delivered C1: 27 runs of
-> `clip0.2` / `adaptiveKL` / `noclip` across 3 environments x 3 seeds x 1,000,000
-> steps plus 18 controlled runs with a bounded beta. Verdict: clipping beats both
-> alternatives, but the middle position could not be tested - all three beta
-> settings produce row-identical trajectories. W4 adds C2: `update_epochs` 1 vs
-> 10, both arms produced on one host, 3 envs x 3 seeds x 1,000,000 steps. K = 10
-> wins in 3/3 environments and in 9/9 same-seed pairs (+38% to +250% return, at
-> about 1.4x the wall-clock cost); with K = 1 `clipfrac` is 0.000 on every seed,
-> i.e. the clipping band is almost never entered, which is why the paper's default
-> K = 10 is not incidental. `scripts/make_table.py` now emits the Paper-vs-Ours
-> tables from the committed runs. See the [C1 evidence](w3_c1.md),
-> [C2 evidence](w4_c2.md), the [W5 K sweep](w5_extension.md), the generated
-> [Paper vs Ours](paper_vs_ours.md) tables, the [W2 baseline](w2_baseline.md)
-> and the [report draft](report.md).
+> **Verdict after the W6 correction: partially reproduced.** With a working
+> adaptive-KL penalty, clipping and adaptive KL both beat no clipping on 3/3 tasks,
+> but the paper's full ranking holds on only 1/3 tasks: adaptive KL beats clipping
+> on 2/3 task means and 5/9 same-seed pairs (1945/1430/2298 vs 1790/2689/3139).
+> The W3 adaptive-KL arm was invalid because the penalty was computed under
+> `torch.no_grad()` and carried no gradient. W6 fixed it, re-ran the arm on the
+> same host (9 runs) and added A2: with `norm_adv` off, K = 10 still wins 8/9
+> same-seed pairs. K = 10 remains load-bearing: 9/9 pairs, +38% to +250%, about
+> 1.4x wall clock; at K = 1 `clipfrac` is 0.000 on every seed. The 36-run W5 K
+> sweep finds no universal optimum: K = 20 helps only Hopper, wins 5/9 pairs,
+> and raises `clipfrac` to 10%-30% while collapsing entropy.
+>
+> Evidence: [C1 history](w3_c1.md), [W6 attribution](w6_attribution.md),
+> [C2](w4_c2.md), the [W5 K sweep](w5_extension.md), the generated
+> [Paper vs Ours](paper_vs_ours.md) tables, the [W2 baseline](w2_baseline.md),
+> the [report](report.md) and [report PDF](report.pdf).
 
 ## What the paper claims, and what we test
 
@@ -70,8 +67,8 @@ member pushes their own substantive commit before it.
 | W3 | 11/16 – 11/22 | **C1: the paper's main claim** | `clip0.2` / `adaptiveKL` / `noclip` x 3 envs x 3 seeds = 27 runs, each variant a flag, no source edits |
 | W4 | 11/23 – 11/29 | **C2** + automated tables | `update_epochs` 1 vs 10; `scripts/make_table.py` emits the paper-vs-ours table; report writing starts |
 | W5 | 11/30 – 12/06 | Extension (single factor) | `K` scan, 3 envs x 3 seeds, one figure, one sentence of conclusion |
-| W6 | 12/07 – 12/13 | Attribution + draft | At least one controlled re-run as evidence for a deviation; deviations finalised; full draft |
-| W7 | 12/14 – 12/20 | Final | Report PDF, presentation, `v1.0` tag, an outsider walks this README end to end |
+| W6 | 12/07 – 12/13 | Attribution + draft | Done 12/07: `no_grad` root cause, 9-run same-host rerun, 18-run A2; report v1.0 |
+| W7 | 12/08 – 12/12 | Final (compressed for the 12/12 presentation) | Report PDF, presentation, `v1.0` tag, an outsider walks this README end to end |
 
 > The per-week execution checklist (what is due this week, weekly routine, milestones) is in `ROADMAP.md` (Chinese).
 
@@ -81,9 +78,9 @@ member pushes their own substantive commit before it.
 
 | Member | GitHub | Student ID | Primary contributions (from repository & run logs) |
 |---|---|---|---|
-| 伍俊晔 | `FlyCloud2` | `2260032100` | Repository owner; W1 foundation, W4 C2 matrix and table automation, W5 sweep tooling and report updates |
+| 伍俊晔 | `FlyCloud2` | `2260032100` | Repository owner; W1 foundation, W4 C2 matrix and table automation, W5 sweep tooling, v1.0 tables, figures and report close-out |
 | Li minghan | `Emiya-ggb` | TBD | W2 full-scale baselines and upstream audit, W5 full 36-run K sweep and automation fixes |
-| 张崇彬 | `3274378280zcb-dotcom` | `2260032166` | W3 C1 main comparison (45 runs and adaptive KL penalty implementation), W5 repository hygiene and documentation sync |
+| 张崇彬 | `3274378280zcb-dotcom` | `2260032166` | W3 C1 main comparison (45 runs and adaptive KL penalty implementation), W6 root-cause audit and A1/A2 reruns, W5 repository hygiene and documentation sync |
 
 ## Quick start
 
@@ -134,6 +131,15 @@ four-color figures, `docs/w5_extension.md` and report section 3.4 as well as
 the historical evidence. Use `--kscan-root .` only when the sweep actually
 shares its evidence root with W4; reuse guards must pass before reusing runs.
 
+W6 fixes the KL penalty and re-runs both attribution sets on the W3 host:
+
+```powershell
+python scripts/run_w6.py --part all --jobs 9 --threads 1 --output-root experiments/w6
+python scripts/summarize_w6.py    # -> logs/w6_attribution_summary.json
+python scripts/plot_w6.py         # -> figures/w6_klfix_three_arm.png, w6_klfix_curves.png, ...
+python scripts/build_report.py    # -> docs/report.pdf (Microsoft Edge, auto-detected)
+```
+
 Use `--jobs 1` for sequential execution. The matrix entry point defaults to one
 thread per process; the single-run entry point retains its previous four-thread
 default. CPU is the default device; `--cuda true` explicitly requests CUDA and
@@ -161,9 +167,13 @@ and smoke attempts remain indexed separately.
 **Variant boundary:** W2 accepted only `clip0.2`; its legacy `adaptiveKL` was KL
 early stopping and is now called `kl-early-stop`. W3 adds a real KL penalty as
 `adaptiveKL` (literal Algorithm 2, no beta bound), plus two controls with the
-bound at `1/d_target = 100` and at `1`. The three settings turned out to be
-numerically identical (see [w3_c1.md](w3_c1.md) §3), so this variant is not a
-valid test of the paper's middle position. Use `--variant custom` for a
+bound at `1/d_target = 100` and at `1`. W3 observed three row-identical
+trajectories and first blamed gradient clipping; W6 traced it to
+`approx_kl` being computed inside `torch.no_grad()`, so the penalty was detached
+and had no gradient. W6 recomputes the same estimator with autograd enabled in the
+`kl-penalty` branch only, which makes `adaptiveKL` a valid arm; see
+[w6_attribution.md](w6_attribution.md). `adaptiveKL-capped` and
+`adaptiveKL-tight` remain as historical controls. Use `--variant custom` for a
 non-default clipping coefficient.
 
 W4's C2 adds no variant: the single factor is `--update-epochs`, and both arms are

@@ -140,3 +140,27 @@ attempts and the original supervisor logs were preserved in
 `experiments/w5_interrupted_20261205_0831/`. The remaining 18 cells were restarted
 with the same settings. A hidden process survives closing the interactive
 terminal, but it does not survive an operating-system shutdown.
+
+## Report PDF (v1.0)
+
+`docs/report.pdf` is rebuilt from `docs/report.md` by:
+
+```powershell
+python scripts/build_report.py
+```
+
+The script writes a temporary HTML file next to the PDF, prints it with a locally
+installed Microsoft Edge in headless mode, and removes the HTML afterwards. It
+reads `EDGE_PATH` when set and otherwise probes the standard Edge locations, so
+no absolute path is required. A `--keep-html` flag keeps the intermediate file
+for debugging.
+
+## v1.0 verification environment (2026-12-07)
+
+The full 44-test suite and the derived-artifact rebuild were verified in an
+existing ASCII-path conda environment with Python 3.10.22, torch 2.4.1,
+gymnasium 0.29.1, mujoco 3.1.6 and numpy 1.26.4; the log is
+`logs/w6_tests.txt`. Any equivalent Python 3.10 environment built from
+`requirements-lock.txt` is expected to behave the same. The environment paths in
+the installation notes above are examples from the original W2 machine, not
+required locations.
