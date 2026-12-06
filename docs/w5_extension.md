@@ -52,14 +52,17 @@ band is the seed min/max, not a confidence interval.
 | Walker2d-v4 | -45.7% | 0/3 | 1.20× |
 
 K20 improves the task mean over K10 on: Hopper-v4; it reduces it on: HalfCheetah-v4, Walker2d-v4.
+K = 20 raises `clipfrac` to 10%–30% and collapses entropy to negative
+values on all three tasks (-10.3, -2.2, -4.6).
 These are observed orderings with only three seeds, not significance
 claims. The configured K = 10 default (recorded from paper Table 3)
 is a reference point, not an asserted optimum. More epochs also repeat
-per-minibatch advantage normalization; this experiment does not isolate
-that effect from repeated optimizer steps. Concurrent scheduling affects
-wall time, and this accepted sweep spans multiple execution
-windows after interruptions. The cost ratios are descriptive, not controlled
-compute comparisons or hardware benchmarks.
+per-minibatch advantage normalization; §3.6 isolates that effect from
+repeated optimizer steps, and this experiment does not isolate repeated
+steps themselves. Concurrent scheduling affects wall time, and this
+accepted sweep spans multiple execution windows after interruptions.
+The cost ratios are descriptive, not controlled compute comparisons or
+hardware benchmarks.
 
 ## 末 50 次更新诊断量
 

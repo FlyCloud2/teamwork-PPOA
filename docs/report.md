@@ -274,21 +274,21 @@ default K = 10 is what gives the clipping mechanism something to clip; with a si
 rollout, the clipped surrogate is close to an ordinary policy-gradient step. The cost is real:
 K = 10 takes about 1.39× the wall-clock time (21.3 → 29.5 minutes per run on average).
 
-### 3.4 Extension: the K sweep (W5)
+### 3.4 Extension: the K sweep (W5, measured)
 
-We vary only `update_epochs` over K ∈ {1, 3, 10, 20}: three tasks × three seeds × four
-settings, 36 runs of exactly 1,000,000 steps each. The W5 host differs from W4 in OS build and
-PyTorch build, so all four arms were trained afresh in an isolated evidence root; no W4 run is
-mixed into this comparison. All 36 runs share training-source hashes, hyperparameters other
-than K, package versions and thread count.
+We vary only `update_epochs` over K ∈ {1, 3, 10, 20}: three tasks ×
+three seeds × four settings, 36 runs of exactly 1,000,000 steps each.
+The W5 host differs from W4 in OS build and PyTorch build, so all four
+arms were trained afresh in an isolated evidence root; no W4 run is
+mixed into this comparison. All 36 runs share training-source hashes,
+hyperparameters other than K, package versions and thread count.
 
-**Conclusion (descriptive):** the highest mean returns in this scan are HalfCheetah-v4: K = 10;
-Hopper-v4: K = 20; Walker2d-v4: K = 10. K = 20 exceeds K = 10 in 1/3 task means and 5/9 paired
-seeds, so the sweep does not establish a universal optimal K.
+**Conclusion (descriptive):** the highest mean returns in this scan are HalfCheetah-v4: K = 10; Hopper-v4: K = 20; Walker2d-v4: K = 10; K = 20 exceeds K = 10 in 1/3 task means and 5/9 paired seeds, so the sweep does not establish a universal optimal K.
 
-**Table 6.** Mean ± sample std over seeds 0/1/2. Each seed score is the mean of the last 10
-finite update-boundary training-return records. These records can repeat an episode return;
-they are not 10 independent episodes and are not evaluation scores.
+**Table 6.** Mean ± sample std over seeds 0/1/2. Each seed score is the
+mean of the last 10 finite update-boundary training-return records.
+These records can repeat an episode return; they are not 10 independent
+episodes and are not evaluation scores.
 
 | Task | K = 1 | K = 3 | K = 10 | K = 20 | Best mean |
 |---|---:|---:|---:|---:|---|
@@ -298,32 +298,35 @@ they are not 10 independent episodes and are not evaluation scores.
 
 ![Figure 6: W5 K sweep](../figures/w5_kscan_epochs.png)
 
-**Figure 6.** Tail-10 training returns; error bars are one sample std, dots are individual
-seeds. Comparisons use equal environment steps, not equal compute budgets.
+**Figure 6.** Tail-10 training returns; error bars are one sample std,
+dots are individual seeds. Comparisons use equal environment steps,
+not equal compute budgets.
 
 ![Figure 7: W5 learning curves](../figures/w5_kscan_curves.png)
 
-**Figure 7.** Rolling 20-update mean; line is the across-seed mean, band is the seed min/max,
-not a confidence interval.
+**Figure 7.** Rolling 20-update mean; line is the across-seed mean,
+band is the seed min/max, not a confidence interval.
 
 **Table 7.** K = 20 versus K = 10 on the W5 host.
 
 | Task | Return change | Same-seed wins (K20) | Wall-time ratio (K20/K10) |
 |---|---:|---:|---:|
-| HalfCheetah-v4 | −25.2% | 2/3 | 1.69× |
+| HalfCheetah-v4 | -25.2% | 2/3 | 1.69× |
 | Hopper-v4 | +14.9% | 3/3 | 1.41× |
-| Walker2d-v4 | −45.7% | 0/3 | 1.20× |
+| Walker2d-v4 | -45.7% | 0/3 | 1.20× |
 
-K = 20 improves the task mean over K = 10 only on Hopper. On HalfCheetah and Walker2d it
-reduces the mean while roughly doubling wall time; its `clipfrac` rises to 10–30% and entropy
-collapses to negative values on all three tasks (`−10.3`, `−2.2` and `−4.6`). These are
-observed orderings with only three seeds, not significance claims. The configured K = 10
-default (recorded from paper Table 3) is a reference point, not an asserted optimum. More
-epochs also repeat per-minibatch advantage normalization; §3.6 isolates that effect from
-repeated optimizer steps, and this experiment does not isolate repeated steps themselves.
-Concurrent scheduling affects wall time, and this accepted sweep spans multiple execution
-windows after interruptions. The cost ratios are descriptive, not controlled compute
-comparisons or hardware benchmarks.
+K20 improves the task mean over K10 on: Hopper-v4; it reduces it on: HalfCheetah-v4, Walker2d-v4.
+K = 20 raises `clipfrac` to 10%–30% and collapses entropy to negative
+values on all three tasks (-10.3, -2.2, -4.6).
+These are observed orderings with only three seeds, not significance
+claims. The configured K = 10 default (recorded from paper Table 3)
+is a reference point, not an asserted optimum. More epochs also repeat
+per-minibatch advantage normalization; §3.6 isolates that effect from
+repeated optimizer steps, and this experiment does not isolate repeated
+steps themselves. Concurrent scheduling affects wall time, and this
+accepted sweep spans multiple execution windows after interruptions.
+The cost ratios are descriptive, not controlled compute comparisons or
+hardware benchmarks.
 
 ### 3.5 C1, corrected: the adaptive-KL arm with a working gradient (W6)
 

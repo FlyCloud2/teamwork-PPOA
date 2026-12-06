@@ -230,7 +230,7 @@ test_summary_rejects_individually_valid_but_mixed_platform_runs (test_w5.VerifyT
 test_training_source_drift_is_rejected (test_w5.VerifyTests) ... ok
 
 ----------------------------------------------------------------------
-Ran 44 tests in 31.261s
+Ran 44 tests in 31.364s
 
 OK
 verified environments: 3 / 3, problems: 0
@@ -248,12 +248,12 @@ verified environments: 3 / 3, problems: 0
 | Walker2d-v4 | 0.100 | 0.100 | 0.01000 | 0.01000 | 0.2 | 0.2 |
 
 K=10 wins in 3/3 environments, K=1 wins in 0/3
-written: C:\Users\ASUS\AppData\Local\Temp\tmp6tx3hbm1\logs\c2.json
+written: C:\Users\ASUS\AppData\Local\Temp\tmpc6m4i6kw\logs\c2.json
 | Objective | Paper | Ours (ratio) | Rank HC/Ho/Wa |
 | clip0.2 | +0.82 | 1.00 | 1 / 1 / 1 |
 | adaptiveKL | +0.74 | 0.30 | 2 / 2 / 2 |
 | noclip | -0.39 | 0.10 | 3 / 3 / 3 |
 
 C2: K=10 wins 3/3 tasks
-written: C:\Users\ASUS\AppData\Local\Temp\tmpheihsbyr\docs\table.md
-written: C:\Users\ASUS\AppData\Local\Temp\tmpheihsbyr\logs\table.json
+written: C:\Users\ASUS\AppData\Local\Temp\tmp8vurh0zn\docs\table.md
+written: C:\Users\ASUS\AppData\Local\Temp\tmp8vurh0zn\logs\table.json

@@ -66,16 +66,23 @@ def render_section(summary):
         ratio = b["wall_time_s"] / a["wall_time_s"] if a["wall_time_s"] else None
         cost = f"{ratio:.2f}×" if ratio is not None else "n/a"
         lines.append(f"| {row['env']} | {change} | {paired_wins(row, 20, 10)}/3 | {cost} |")
+    clip = [row["arms"]["20"]["diagnostics"]["clipfrac"] for row in rows]
+    entropy = [row["arms"]["20"]["diagnostics"]["entropy"] for row in rows]
+    clip_text = f"{min(clip) * 100:.0f}%–{max(clip) * 100:.0f}%"
+    entropy_text = ", ".join(f"{value:.1f}" for value in entropy)
     lines += ["", "K20 improves the task mean over K10 on: " + (", ".join(better) or "none")
               + "; it reduces it on: " + (", ".join(worse) or "none") + ".",
+              f"K = 20 raises `clipfrac` to {clip_text} and collapses entropy to negative",
+              f"values on all three tasks ({entropy_text}).",
               "These are observed orderings with only three seeds, not significance",
               "claims. The configured K = 10 default (recorded from paper Table 3)",
               "is a reference point, not an asserted optimum. More epochs also repeat",
-              "per-minibatch advantage normalization; this experiment does not isolate",
-              "that effect from repeated optimizer steps. Concurrent scheduling affects",
-              "wall time, and this accepted sweep spans multiple execution",
-              "windows after interruptions. The cost ratios are descriptive, not controlled",
-              "compute comparisons or hardware benchmarks.", ""]
+              "per-minibatch advantage normalization; §3.6 isolates that effect from",
+              "repeated optimizer steps, and this experiment does not isolate repeated",
+              "steps themselves. Concurrent scheduling affects wall time, and this",
+              "accepted sweep spans multiple execution windows after interruptions.",
+              "The cost ratios are descriptive, not controlled compute comparisons or",
+              "hardware benchmarks.", ""]
     return "\n".join(lines)
 
 
@@ -146,7 +153,13 @@ def main(argv=None):
     report_path = destination / "docs/report.md"
     report = report_path.read_text(encoding="utf-8")
     start = report.index("### 3.4 ")
-    end = report.index("## 4 Critical analysis", start)
+    # Stop at the next section heading of any level. The report gained §3.5/§3.6
+    # after W6; the old "## 4" end marker would have deleted them.
+    candidates = [report.find("\n### ", start + 1), report.find("\n## ", start + 1)]
+    ends = [index + 1 for index in candidates if index != -1]
+    if not ends:
+        raise SystemExit("cannot find the end of report section 3.4")
+    end = min(ends)
     updated = report[:start] + render_section(summary) + "\n" + report[end:]
     note = render_note(summary, configs, root, report_path.parent)
     (report_path.parent / "w5_extension.md").write_text(note, encoding="utf-8", newline="\n")

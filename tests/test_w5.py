@@ -144,7 +144,9 @@ class VerifyTests(unittest.TestCase):
         docs = self.root / "docs"
         docs.mkdir()
         report = docs / "report.md"
-        report.write_text("Preamble\n\n### 3.4 Extension\nTODO\n\n## 4 Critical analysis\nKeep me\n",
+        report.write_text("Preamble\n\n### 3.4 Extension\nTODO\n\n"
+                          "### 3.5 W6 correction\nAlso keep me\n\n"
+                          "## 4 Critical analysis\nKeep me\n",
                           encoding="utf-8")
         args = ["--root", str(self.root), "--output-root", str(self.root)]
         with contextlib.redirect_stdout(io.StringIO()):
@@ -152,6 +154,7 @@ class VerifyTests(unittest.TestCase):
         result = report.read_text(encoding="utf-8")
         self.assertTrue(result.startswith("Preamble\n"))
         self.assertTrue(result.endswith("## 4 Critical analysis\nKeep me\n"))
+        self.assertIn("### 3.5 W6 correction\nAlso keep me", result)
         self.assertIn("55.5 ± 0.0", result)
         self.assertIn("9/9 paired seeds", result)
         self.assertNotIn("TODO", result)
