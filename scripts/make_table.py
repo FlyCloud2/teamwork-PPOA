@@ -23,6 +23,8 @@ from verify_runs import verify_run  # noqa: E402
 
 PAPER = REPO / "configs" / "paper_table1.json"
 C1_FROM = "20261121"          # W3/C1 runs; the W2 seed-0 baselines share the clip0.2 name
+W6_FROM = "20261206"          # W6 corrected adaptive-KL rerun (same host as W3)
+W6_LABEL = "klfix"
 C1_TIERS = ("clip0.2", "adaptiveKL", "noclip")
 C2_ARMS = (1, 10)
 C2_VARIANT = "clip0.2"
@@ -40,13 +42,31 @@ def load_paper(path=PAPER):
     return data
 
 
-def gather_c1(root):
+def gather_c1(root, w6_root):
+    """Collect the three C1 arms, preferring the W6 corrected adaptive-KL runs.
+
+    The W3 `adaptiveKL` arm is historically important but scientifically invalid:
+    its KL penalty was computed under ``torch.no_grad()`` and therefore detached.
+    When a complete W6 matrix is present we use it and never silently fall back;
+    the W3 arm is used only when the W6 evidence root does not exist (synthetic
+    fixtures in the unit tests).
+    """
     tiers, problems = {}, []
+    kl_source = "w3"
     for tier in C1_TIERS:
+        if tier == "adaptiveKL" and (Path(w6_root) / "runs").is_dir():
+            rows, found = collect(w6_root, variant=tier, label=W6_LABEL,
+                                  since=W6_FROM, validator=verify_run)
+            if not found and len(rows) == len(ENVS):
+                tiers[tier] = {row["env"]: row for row in rows}
+                kl_source = "w6"
+                continue
+            problems.extend(found or [f"{tier}: W6 corrected matrix is incomplete"])
+            continue
         rows, found = collect(root, variant=tier, since=C1_FROM, validator=verify_run)
         tiers[tier] = {row["env"]: row for row in rows}
         problems.extend(found)
-    return tiers, problems
+    return tiers, problems, kl_source
 
 
 def gather_c2(root):
@@ -117,15 +137,19 @@ def c2_rows(arms):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=REPO)
+    parser.add_argument("--w6-root", type=Path, default=None,
+                        help="evidence root of the W6 corrected adaptive-KL runs "
+                             "(default: <root>/experiments/w6)")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--json", type=Path)
     args = parser.parse_args(argv)
     root = args.root.resolve()
+    w6_root = (args.w6_root or (root / "experiments" / "w6")).resolve()
     out_md = args.out or (root / "docs" / "paper_vs_ours.md")
     out_json = args.json or (root / "logs" / "paper_vs_ours.json")
 
     paper = load_paper()
-    tiers, c1_problems = gather_c1(root)
+    tiers, c1_problems, kl_source = gather_c1(root, w6_root)
     arms, c2_problems = gather_c2(root)
     problems = c1_problems + c2_problems
     if problems:
@@ -208,11 +232,18 @@ def main(argv=None):
         best = paper_cells[min(C1_TIERS, key=lambda tier: rank[env][tier])]["paper_label"]
         add(f"| {env} | {cells} | {best} |")
     add("")
-    add("The three beta settings `adaptiveKL`, `adaptiveKL-capped` and `adaptiveKL-tight` "
-        "produce identical trajectories in this implementation, so the adaptive-KL tier is "
-        "inconclusive rather than negative: see `docs/w3_c1.md` §3 for the row-wise diff "
-        "and the gradient-clipping explanation. The numbers for the two controlled variants "
-        "are in `logs/c1_summary.json`.")
+    if kl_source == "w6":
+        add("The adaptive-KL column is the **W6 corrected rerun** (9 runs on the W3 host, "
+            "under `experiments/w6/runs/`). It replaces the W3 arm, whose KL penalty was "
+            "computed under `torch.no_grad()` and therefore carried no gradient: the three "
+            "beta settings produced row-identical trajectories. The corrected comparison is "
+            "documented in `docs/w6_attribution.md`; the W3 numbers remain in "
+            "`docs/w3_c1.md` as history.")
+    else:
+        add("The adaptive-KL column is the **W3 arm**, whose KL penalty was computed under "
+            "`torch.no_grad()` and therefore carried no gradient. A complete W6 rerun "
+            "supersedes it; see `docs/w6_attribution.md`. This fallback is used only when "
+            "the W6 evidence root is absent (for example in unit-test fixtures).")
     add("")
     add("## Table 3. Ordering checks computed from Table 2")
     add("")
@@ -223,8 +254,8 @@ def main(argv=None):
     add("")
     add("`Status` is mechanical: `consistent` when the paper's ordering holds in all three "
         "tasks, `partial` when it holds in some, `inconsistent` when it holds in none. The "
-        "interpretive verdict —including why one tier is `inconclusive` —is in "
-        "`docs/w3_c1.md` §4 and the report's results section.")
+        "interpretive verdict for the corrected adaptive-KL arm is in "
+        "`docs/w6_attribution.md` §1.4 and the report's analysis section.")
     add("")
 
     add("## Table 4. C2: what does repeating the batch for K epochs buy?")
@@ -275,6 +306,10 @@ def main(argv=None):
                         for env in ENVS for index in range(len(arms[epochs][env]["seeds"])))
         add(f"| C2 `K={epochs}` | {ids} |")
     add("")
+    if kl_source == "w6":
+        add("The C1 `adaptiveKL` cells are under `experiments/w6/runs/`; every other C1/C2 "
+            "cell is under `runs/`.")
+        add("")
     add("## Regenerate every derived artifact")
     add("")
     add("```powershell")
@@ -290,6 +325,7 @@ def main(argv=None):
     payload = {
         "generated_by": "scripts/make_table.py",
         "paper": paper,
+        "kl_source": kl_source,
         "c1": {"metric": "tail-10 raw training return, mean +- std over 3 seeds",
                "rows": [{"env": env,
                          "tiers": {tier: {"mean": tiers[tier][env]["mean"],

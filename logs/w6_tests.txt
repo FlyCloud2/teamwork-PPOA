@@ -1,0 +1,259 @@
+test_adaptive_kl_variant_switches_only_the_surrogate (test_pipeline.ArgumentTests) ... ok
+test_capped_adaptive_kl_bounds_beta_only (test_pipeline.ArgumentTests) ... ok
+test_dry_run_creates_nothing (test_pipeline.ArgumentTests) ... ok
+test_invalid_parameters_fail_before_creating_artifacts (test_pipeline.ArgumentTests) ... ok
+test_noclip_still_uses_the_clipped_surrogate_path (test_pipeline.ArgumentTests) ... ok
+test_shared_defaults_and_explicit_forwarding (test_pipeline.ArgumentTests) ... ok
+test_smoke_exact_budget (test_pipeline.ArgumentTests) ... ok
+test_concurrent_index_writes (test_pipeline.EvidenceTests) ... ok
+test_failed_child_is_indexed (test_pipeline.EvidenceTests) ... ok
+test_git_metadata_decodes_utf8_paths_on_windows (test_pipeline.EvidenceTests) ... ok
+test_index_updates_without_duplicate_rows (test_pipeline.EvidenceTests) ... ok
+test_kl_penalty_backpropagates_beta_gradient (test_pipeline.EvidenceTests) ... ok
+test_real_training_handles_partial_rollout_and_metadata (test_pipeline.EvidenceTests) ... ok
+test_real_vector_training_with_partial_rollout (test_pipeline.EvidenceTests) ... ok
+test_truncated_and_nonfinite_progress_rejected (test_pipeline.EvidenceTests) ... ok
+test_a_second_factor_is_rejected (test_w4.C2VerificationTests) ... ok
+test_complete_matrix_passes (test_w4.C2VerificationTests) ... ok
+test_incomplete_matrix_is_rejected (test_w4.C2VerificationTests) ... ok
+test_inconsistent_arm_is_rejected (test_w4.C2VerificationTests) ... ok
+test_label_enters_run_id_but_not_the_trainer (test_w4.LabelTests) ... ok
+test_label_is_recorded_in_a_real_run (test_w4.LabelTests) ... ok
+test_unsafe_labels_are_rejected_before_any_directory_exists (test_w4.LabelTests) ... usage: python.exe -m unittest [-h] [--exp-name EXP_NAME] [--seed SEED]
+                              [--torch-deterministic [TORCH_DETERMINISTIC]]
+                              [--cuda [CUDA]] [--track [TRACK]]
+                              [--wandb-project-name WANDB_PROJECT_NAME]
+                              [--wandb-entity WANDB_ENTITY]
+                              [--capture-video [CAPTURE_VIDEO]]
+                              [--csv-out CSV_OUT] [--tb-out TB_OUT]
+                              [--env-id ENV_ID]
+                              [--total-timesteps TOTAL_TIMESTEPS]
+                              [--learning-rate LEARNING_RATE]
+                              [--num-envs NUM_ENVS] [--num-steps NUM_STEPS]
+                              [--anneal-lr [ANNEAL_LR]] [--gamma GAMMA]
+                              [--gae-lambda GAE_LAMBDA]
+                              [--num-minibatches NUM_MINIBATCHES]
+                              [--update-epochs UPDATE_EPOCHS]
+                              [--norm-adv [NORM_ADV]] [--clip-coef CLIP_COEF]
+                              [--clip-vloss [CLIP_VLOSS]]
+                              [--ent-coef ENT_COEF] [--vf-coef VF_COEF]
+                              [--max-grad-norm MAX_GRAD_NORM]
+                              [--target-kl TARGET_KL]
+                              [--surrogate {clip,kl-penalty}]
+                              [--kl-coef KL_COEF] [--kl-target KL_TARGET]
+                              [--kl-coef-max KL_COEF_MAX]
+                              [--hidden-sizes HIDDEN_SIZES [HIDDEN_SIZES ...]]
+                              [--activation {tanh,relu}] [--adam-eps ADAM_EPS]
+                              [--env ENV_ID]
+                              [--variant {clip0.2,noclip,kl-early-stop,custom,adaptiveKL,adaptiveKL-capped,adaptiveKL-tight}]
+                              [--label LABEL] [--smoke] [--threads THREADS]
+                              [--dry-run] [--output-root OUTPUT_ROOT]
+python.exe -m unittest: error: --label must be 1-24 characters of letters, digits, '.' or '-', starting alphanumeric
+usage: python.exe -m unittest [-h] [--exp-name EXP_NAME] [--seed SEED]
+                              [--torch-deterministic [TORCH_DETERMINISTIC]]
+                              [--cuda [CUDA]] [--track [TRACK]]
+                              [--wandb-project-name WANDB_PROJECT_NAME]
+                              [--wandb-entity WANDB_ENTITY]
+                              [--capture-video [CAPTURE_VIDEO]]
+                              [--csv-out CSV_OUT] [--tb-out TB_OUT]
+                              [--env-id ENV_ID]
+                              [--total-timesteps TOTAL_TIMESTEPS]
+                              [--learning-rate LEARNING_RATE]
+                              [--num-envs NUM_ENVS] [--num-steps NUM_STEPS]
+                              [--anneal-lr [ANNEAL_LR]] [--gamma GAMMA]
+                              [--gae-lambda GAE_LAMBDA]
+                              [--num-minibatches NUM_MINIBATCHES]
+                              [--update-epochs UPDATE_EPOCHS]
+                              [--norm-adv [NORM_ADV]] [--clip-coef CLIP_COEF]
+                              [--clip-vloss [CLIP_VLOSS]]
+                              [--ent-coef ENT_COEF] [--vf-coef VF_COEF]
+                              [--max-grad-norm MAX_GRAD_NORM]
+                              [--target-kl TARGET_KL]
+                              [--surrogate {clip,kl-penalty}]
+                              [--kl-coef KL_COEF] [--kl-target KL_TARGET]
+                              [--kl-coef-max KL_COEF_MAX]
+                              [--hidden-sizes HIDDEN_SIZES [HIDDEN_SIZES ...]]
+                              [--activation {tanh,relu}] [--adam-eps ADAM_EPS]
+                              [--env ENV_ID]
+                              [--variant {clip0.2,noclip,kl-early-stop,custom,adaptiveKL,adaptiveKL-capped,adaptiveKL-tight}]
+                              [--label LABEL] [--smoke] [--threads THREADS]
+                              [--dry-run] [--output-root OUTPUT_ROOT]
+python.exe -m unittest: error: --label must be 1-24 characters of letters, digits, '.' or '-', starting alphanumeric
+usage: python.exe -m unittest [-h] [--exp-name EXP_NAME] [--seed SEED]
+                              [--torch-deterministic [TORCH_DETERMINISTIC]]
+                              [--cuda [CUDA]] [--track [TRACK]]
+                              [--wandb-project-name WANDB_PROJECT_NAME]
+                              [--wandb-entity WANDB_ENTITY]
+                              [--capture-video [CAPTURE_VIDEO]]
+                              [--csv-out CSV_OUT] [--tb-out TB_OUT]
+                              [--env-id ENV_ID]
+                              [--total-timesteps TOTAL_TIMESTEPS]
+                              [--learning-rate LEARNING_RATE]
+                              [--num-envs NUM_ENVS] [--num-steps NUM_STEPS]
+                              [--anneal-lr [ANNEAL_LR]] [--gamma GAMMA]
+                              [--gae-lambda GAE_LAMBDA]
+                              [--num-minibatches NUM_MINIBATCHES]
+                              [--update-epochs UPDATE_EPOCHS]
+                              [--norm-adv [NORM_ADV]] [--clip-coef CLIP_COEF]
+                              [--clip-vloss [CLIP_VLOSS]]
+                              [--ent-coef ENT_COEF] [--vf-coef VF_COEF]
+                              [--max-grad-norm MAX_GRAD_NORM]
+                              [--target-kl TARGET_KL]
+                              [--surrogate {clip,kl-penalty}]
+                              [--kl-coef KL_COEF] [--kl-target KL_TARGET]
+                              [--kl-coef-max KL_COEF_MAX]
+                              [--hidden-sizes HIDDEN_SIZES [HIDDEN_SIZES ...]]
+                              [--activation {tanh,relu}] [--adam-eps ADAM_EPS]
+                              [--env ENV_ID]
+                              [--variant {clip0.2,noclip,kl-early-stop,custom,adaptiveKL,adaptiveKL-capped,adaptiveKL-tight}]
+                              [--label LABEL] [--smoke] [--threads THREADS]
+                              [--dry-run] [--output-root OUTPUT_ROOT]
+python.exe -m unittest: error: --label must be 1-24 characters of letters, digits, '.' or '-', starting alphanumeric
+usage: python.exe -m unittest [-h] [--exp-name EXP_NAME] [--seed SEED]
+                              [--torch-deterministic [TORCH_DETERMINISTIC]]
+                              [--cuda [CUDA]] [--track [TRACK]]
+                              [--wandb-project-name WANDB_PROJECT_NAME]
+                              [--wandb-entity WANDB_ENTITY]
+                              [--capture-video [CAPTURE_VIDEO]]
+                              [--csv-out CSV_OUT] [--tb-out TB_OUT]
+                              [--env-id ENV_ID]
+                              [--total-timesteps TOTAL_TIMESTEPS]
+                              [--learning-rate LEARNING_RATE]
+                              [--num-envs NUM_ENVS] [--num-steps NUM_STEPS]
+                              [--anneal-lr [ANNEAL_LR]] [--gamma GAMMA]
+                              [--gae-lambda GAE_LAMBDA]
+                              [--num-minibatches NUM_MINIBATCHES]
+                              [--update-epochs UPDATE_EPOCHS]
+                              [--norm-adv [NORM_ADV]] [--clip-coef CLIP_COEF]
+                              [--clip-vloss [CLIP_VLOSS]]
+                              [--ent-coef ENT_COEF] [--vf-coef VF_COEF]
+                              [--max-grad-norm MAX_GRAD_NORM]
+                              [--target-kl TARGET_KL]
+                              [--surrogate {clip,kl-penalty}]
+                              [--kl-coef KL_COEF] [--kl-target KL_TARGET]
+                              [--kl-coef-max KL_COEF_MAX]
+                              [--hidden-sizes HIDDEN_SIZES [HIDDEN_SIZES ...]]
+                              [--activation {tanh,relu}] [--adam-eps ADAM_EPS]
+                              [--env ENV_ID]
+                              [--variant {clip0.2,noclip,kl-early-stop,custom,adaptiveKL,adaptiveKL-capped,adaptiveKL-tight}]
+                              [--label LABEL] [--smoke] [--threads THREADS]
+                              [--dry-run] [--output-root OUTPUT_ROOT]
+python.exe -m unittest: error: argument --label: expected one argument
+usage: python.exe -m unittest [-h] [--exp-name EXP_NAME] [--seed SEED]
+                              [--torch-deterministic [TORCH_DETERMINISTIC]]
+                              [--cuda [CUDA]] [--track [TRACK]]
+                              [--wandb-project-name WANDB_PROJECT_NAME]
+                              [--wandb-entity WANDB_ENTITY]
+                              [--capture-video [CAPTURE_VIDEO]]
+                              [--csv-out CSV_OUT] [--tb-out TB_OUT]
+                              [--env-id ENV_ID]
+                              [--total-timesteps TOTAL_TIMESTEPS]
+                              [--learning-rate LEARNING_RATE]
+                              [--num-envs NUM_ENVS] [--num-steps NUM_STEPS]
+                              [--anneal-lr [ANNEAL_LR]] [--gamma GAMMA]
+                              [--gae-lambda GAE_LAMBDA]
+                              [--num-minibatches NUM_MINIBATCHES]
+                              [--update-epochs UPDATE_EPOCHS]
+                              [--norm-adv [NORM_ADV]] [--clip-coef CLIP_COEF]
+                              [--clip-vloss [CLIP_VLOSS]]
+                              [--ent-coef ENT_COEF] [--vf-coef VF_COEF]
+                              [--max-grad-norm MAX_GRAD_NORM]
+                              [--target-kl TARGET_KL]
+                              [--surrogate {clip,kl-penalty}]
+                              [--kl-coef KL_COEF] [--kl-target KL_TARGET]
+                              [--kl-coef-max KL_COEF_MAX]
+                              [--hidden-sizes HIDDEN_SIZES [HIDDEN_SIZES ...]]
+                              [--activation {tanh,relu}] [--adam-eps ADAM_EPS]
+                              [--env ENV_ID]
+                              [--variant {clip0.2,noclip,kl-early-stop,custom,adaptiveKL,adaptiveKL-capped,adaptiveKL-tight}]
+                              [--label LABEL] [--smoke] [--threads THREADS]
+                              [--dry-run] [--output-root OUTPUT_ROOT]
+python.exe -m unittest: error: --label must be 1-24 characters of letters, digits, '.' or '-', starting alphanumeric
+usage: python.exe -m unittest [-h] [--exp-name EXP_NAME] [--seed SEED]
+                              [--torch-deterministic [TORCH_DETERMINISTIC]]
+                              [--cuda [CUDA]] [--track [TRACK]]
+                              [--wandb-project-name WANDB_PROJECT_NAME]
+                              [--wandb-entity WANDB_ENTITY]
+                              [--capture-video [CAPTURE_VIDEO]]
+                              [--csv-out CSV_OUT] [--tb-out TB_OUT]
+                              [--env-id ENV_ID]
+                              [--total-timesteps TOTAL_TIMESTEPS]
+                              [--learning-rate LEARNING_RATE]
+                              [--num-envs NUM_ENVS] [--num-steps NUM_STEPS]
+                              [--anneal-lr [ANNEAL_LR]] [--gamma GAMMA]
+                              [--gae-lambda GAE_LAMBDA]
+                              [--num-minibatches NUM_MINIBATCHES]
+                              [--update-epochs UPDATE_EPOCHS]
+                              [--norm-adv [NORM_ADV]] [--clip-coef CLIP_COEF]
+                              [--clip-vloss [CLIP_VLOSS]]
+                              [--ent-coef ENT_COEF] [--vf-coef VF_COEF]
+                              [--max-grad-norm MAX_GRAD_NORM]
+                              [--target-kl TARGET_KL]
+                              [--surrogate {clip,kl-penalty}]
+                              [--kl-coef KL_COEF] [--kl-target KL_TARGET]
+                              [--kl-coef-max KL_COEF_MAX]
+                              [--hidden-sizes HIDDEN_SIZES [HIDDEN_SIZES ...]]
+                              [--activation {tanh,relu}] [--adam-eps ADAM_EPS]
+                              [--env ENV_ID]
+                              [--variant {clip0.2,noclip,kl-early-stop,custom,adaptiveKL,adaptiveKL-capped,adaptiveKL-tight}]
+                              [--label LABEL] [--smoke] [--threads THREADS]
+                              [--dry-run] [--output-root OUTPUT_ROOT]
+python.exe -m unittest: error: --label must be 1-24 characters of letters, digits, '.' or '-', starting alphanumeric
+ok
+test_find_run_refuses_a_duplicated_cell (test_w4.SelectionTests) ... ok
+test_partial_matrix_is_reported_as_a_problem_not_a_row (test_w4.SelectionTests) ... ok
+test_tail_metric_ignores_nan_rows (test_w4.SelectionTests) ... ok
+test_c2_summary_reports_both_arms (test_w4.SummaryTests) ... ok
+test_partial_matrix_writes_no_table (test_w4.TableTests) ... 1 run problem(s); no table is written:
+  PROBLEM HalfCheetah-v4/noclip/seed0: HalfCheetah-v4/seed0/noclip: expected exactly one run, found 0
+ok
+test_table_and_json_are_generated_from_the_runs (test_w4.TableTests) ... ok
+test_a_job_count_above_the_cell_count_is_refused (test_w5.MatrixTests) ... usage: python.exe -m unittest [-h] [--epochs EPOCHS [EPOCHS ...]]
+                              [--jobs JOBS] [--threads THREADS] [--dry-run]
+                              [--verify-existing] [--output-root OUTPUT_ROOT]
+python.exe -m unittest: error: --jobs must be between 1 and 36
+ok
+test_dry_run_writes_nothing (test_w5.MatrixTests) ... ok
+test_epochs_are_sorted_and_de_duplicated (test_w5.MatrixTests) ... ok
+test_every_command_sets_the_epoch_count_and_its_label (test_w5.MatrixTests) ... ok
+test_matrix_covers_every_cell_exactly_once (test_w5.MatrixTests) ... ok
+test_incomplete_summary_is_marked_incomplete (test_w5.SummaryTests) ... ok
+test_missing_arm_in_every_environment_is_incomplete (test_w5.SummaryTests) ... ok
+test_problems_never_produce_a_complete_summary (test_w5.SummaryTests) ... ok
+test_ranking_is_best_to_worst_by_mean (test_w5.SummaryTests) ... ok
+test_a_missing_cell_is_rejected (test_w5.VerifyTests) ... ok
+test_a_second_factor_is_rejected (test_w5.VerifyTests) ... ok
+test_a_two_arm_subset_is_not_a_sweep (test_w5.VerifyTests) ... ok
+test_complete_sweep_passes (test_w5.VerifyTests) ... ok
+test_report_uses_verified_evidence_and_preserves_other_sections (test_w5.VerifyTests) ... ok
+test_summary_rejects_individually_valid_but_mixed_platform_runs (test_w5.VerifyTests) ... ok
+test_training_source_drift_is_rejected (test_w5.VerifyTests) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 31.261s
+
+OK
+verified environments: 3 / 3, problems: 0
+
+| Environment | K=1 | K=10 | Delta (K10 - K1) | Winner |
+|---|---:|---:|---:|---|
+| HalfCheetah-v4 | 15.5 +- 0.0 | 95.5 +- 0.0 | +80.0 | k10 |
+| Hopper-v4 | 15.5 +- 0.0 | 95.5 +- 0.0 | +80.0 | k10 |
+| Walker2d-v4 | 15.5 +- 0.0 | 95.5 +- 0.0 | +80.0 | k10 |
+
+| Environment | clipfrac K=1 | clipfrac K=10 | approx_kl K=1 | approx_kl K=10 | wall min K=1 | wall min K=10 |
+|---|---:|---:|---:|---:|---:|---:|
+| HalfCheetah-v4 | 0.100 | 0.100 | 0.01000 | 0.01000 | 0.2 | 0.2 |
+| Hopper-v4 | 0.100 | 0.100 | 0.01000 | 0.01000 | 0.2 | 0.2 |
+| Walker2d-v4 | 0.100 | 0.100 | 0.01000 | 0.01000 | 0.2 | 0.2 |
+
+K=10 wins in 3/3 environments, K=1 wins in 0/3
+written: C:\Users\ASUS\AppData\Local\Temp\tmp6tx3hbm1\logs\c2.json
+| Objective | Paper | Ours (ratio) | Rank HC/Ho/Wa |
+| clip0.2 | +0.82 | 1.00 | 1 / 1 / 1 |
+| adaptiveKL | +0.74 | 0.30 | 2 / 2 / 2 |
+| noclip | -0.39 | 0.10 | 3 / 3 / 3 |
+
+C2: K=10 wins 3/3 tasks
+written: C:\Users\ASUS\AppData\Local\Temp\tmpheihsbyr\docs\table.md
+written: C:\Users\ASUS\AppData\Local\Temp\tmpheihsbyr\logs\table.json

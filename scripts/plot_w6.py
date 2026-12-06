@@ -133,8 +133,63 @@ def main(argv=None):
     fig.savefig(out_a2, dpi=150)
     plt.close(fig)
 
+    # Figure 3: corrected three-arm comparison (W3 clip, W6 fixed KL, W3 noclip)
+    arms_corrected = [
+        ("clip 0.2", lambda env, seed: find_run(REPO, env, seed, "clip0.2", since="20261121"), "#1f77b4"),
+        ("adaptive KL (fixed)", lambda env, seed: find_run(w6_root, env, seed, "adaptiveKL", label="klfix"), "#2ca02c"),
+        ("no clip", lambda env, seed: find_run(REPO, env, seed, "noclip", since="20261121"), "#7f7f7f"),
+    ]
+    fig, axes = plt.subplots(1, len(ENVS), figsize=(4.8 * len(ENVS), 4.3))
+    for axis, env in zip(axes, ENVS):
+        width = 0.8 / len(arms_corrected)
+        for idx, (label, locator, color) in enumerate(arms_corrected):
+            per_seed = [tail_metric(locator(env, seed) / "progress.csv") for seed in SEEDS]
+            centre = statistics.fmean(per_seed)
+            error = statistics.stdev(per_seed)
+            axis.bar(idx * width, centre, width * 0.9, yerr=error, capsize=4,
+                     color=color, label=label)
+            axis.plot([idx * width] * len(per_seed), per_seed, "o", markersize=4,
+                      color="black", alpha=0.65)
+        axis.set_xticks([i * width for i in range(len(arms_corrected))])
+        axis.set_xticklabels([a[0] for a in arms_corrected], rotation=15, ha="right", fontsize=8)
+        axis.set_title(env)
+        axis.set_ylabel("tail-10 training return")
+        axis.grid(axis="y", alpha=0.3)
+    axes[0].legend(fontsize=7.5)
+    fig.suptitle("W6 A1 corrected: clipping vs a differentiable adaptive KL (3 seeds, 1M steps)")
+    fig.tight_layout()
+    out_three = REPO / "figures" / "w6_klfix_three_arm.png"
+    fig.savefig(out_three, dpi=150)
+    plt.close(fig)
+
+    # Figure 4: learning curves for clip 0.2 vs the corrected adaptive KL
+    fig, axes = plt.subplots(1, len(ENVS), figsize=(4.8 * len(ENVS), 4.3))
+    for axis, env in zip(axes, ENVS):
+        for label, locator, color in arms_corrected[:2]:
+            curves, steps = [], None
+            for seed in SEEDS:
+                steps, returns = read_series(locator(env, seed) / "progress.csv")
+                curves.append(rolling(forward_fill(returns), WINDOW))
+            mean_curve = [statistics.fmean(c[i] for c in curves) for i in range(len(steps))]
+            low = [min(c[i] for c in curves) for i in range(len(steps))]
+            high = [max(c[i] for c in curves) for i in range(len(steps))]
+            axis.plot(steps, mean_curve, label=label, color=color, linewidth=1.4)
+            axis.fill_between(steps, low, high, alpha=0.15, color=color)
+        axis.set_title(env)
+        axis.set_xlabel("environment steps")
+        axis.set_ylabel(f"episode return (rolling {WINDOW})")
+        axis.grid(alpha=0.3)
+    axes[0].legend(fontsize=7.5)
+    fig.suptitle("W6 A1 corrected: learning curves, mean and seed min/max band")
+    fig.tight_layout()
+    out_curves = REPO / "figures" / "w6_klfix_curves.png"
+    fig.savefig(out_curves, dpi=150)
+    plt.close(fig)
+
     print(f"written: {out_a1}")
     print(f"written: {out_a2}")
+    print(f"written: {out_three}")
+    print(f"written: {out_curves}")
     return 0
 
 

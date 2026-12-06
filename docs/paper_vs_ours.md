@@ -27,9 +27,9 @@ Absolute values are **not** comparable across the two columns: the paper's score
 
 | Objective | Paper (7 tasks, normalised) | Ours (3 tasks, ratio in this experiment) | Ours rank per task (HalfCheetah / Hopper / Walker2d) |
 |---|---:|---:|---|
-| Clipping, eps = 0.2 | +0.82 | 1.00 | 1 / 1 / 1 |
-| Adaptive KL, d_targ = 0.01 | +0.74 | 0.24 | 2 / 2 / 3 |
-| No clipping or penalty | -0.39 | 0.19 | 3 / 3 / 2 |
+| Clipping, eps = 0.2 | +0.82 | 0.75 | 1 / 2 / 2 |
+| Adaptive KL, d_targ = 0.01 | +0.74 | 0.97 | 2 / 1 / 1 |
+| No clipping or penalty | -0.39 | 0.14 | 3 / 3 / 3 |
 
 The `ratio` column divides each objective's per-task mean return by the best objective's mean return in the same task and averages over the 3 tasks. It is not the paper's shift-and-scale score: we never evaluated an untrained policy, so there is no random-policy zero point. A ratio below 1 means "worse than the best objective on this task", not "worse than random".
 
@@ -37,22 +37,22 @@ The `ratio` column divides each objective's per-task mean return by the best obj
 
 | Task | Clipping, eps = 0.2 | Adaptive KL, d_targ = 0.01 | No clipping or penalty | Best |
 |---|---:|---:|---:|---:|
-| HalfCheetah-v4 | 1945.0 ± 1006.1 | 596.2 ± 109.8 | 375.0 ± 422.4 | Clipping, eps = 0.2 |
-| Hopper-v4 | 1430.7 ± 726.3 | 479.6 ± 327.4 | 355.4 ± 451.0 | Clipping, eps = 0.2 |
-| Walker2d-v4 | 2297.5 ± 718.5 | 209.8 ± 181.2 | 261.9 ± 227.0 | Clipping, eps = 0.2 |
+| HalfCheetah-v4 | 1945.0 ± 1006.1 | 1790.5 ± 875.3 | 375.0 ± 422.4 | Clipping, eps = 0.2 |
+| Hopper-v4 | 1430.7 ± 726.3 | 2689.3 ± 701.6 | 355.4 ± 451.0 | Adaptive KL, d_targ = 0.01 |
+| Walker2d-v4 | 2297.5 ± 718.5 | 3139.1 ± 238.9 | 261.9 ± 227.0 | Adaptive KL, d_targ = 0.01 |
 
-The three beta settings `adaptiveKL`, `adaptiveKL-capped` and `adaptiveKL-tight` produce identical trajectories in this implementation, so the adaptive-KL tier is inconclusive rather than negative: see `docs/w3_c1.md` §3 for the row-wise diff and the gradient-clipping explanation. The numbers for the two controlled variants are in `logs/c1_summary.json`.
+The adaptive-KL column is the **W6 corrected rerun** (9 runs on the W3 host, under `experiments/w6/runs/`). It replaces the W3 arm, whose KL penalty was computed under `torch.no_grad()` and therefore carried no gradient: the three beta settings produced row-identical trajectories. The corrected comparison is documented in `docs/w6_attribution.md`; the W3 numbers remain in `docs/w3_c1.md` as history.
 
 ## Table 3. Ordering checks computed from Table 2
 
 | Sub-claim | Holds in | Status (data only) |
 |---|---:|---|
 | clipping (eps = 0.2) beats no clipping | 3/3 tasks | consistent |
-| clipping (eps = 0.2) beats adaptive KL | 3/3 tasks | consistent |
-| adaptive KL beats no clipping | 2/3 tasks | partial |
-| the full ordering clip > adaptive KL > no clipping | 2/3 tasks | partial |
+| clipping (eps = 0.2) beats adaptive KL | 1/3 tasks | partial |
+| adaptive KL beats no clipping | 3/3 tasks | consistent |
+| the full ordering clip > adaptive KL > no clipping | 1/3 tasks | partial |
 
-`Status` is mechanical: `consistent` when the paper's ordering holds in all three tasks, `partial` when it holds in some, `inconsistent` when it holds in none. The interpretive verdict —including why one tier is `inconclusive` —is in `docs/w3_c1.md` §4 and the report's results section.
+`Status` is mechanical: `consistent` when the paper's ordering holds in all three tasks, `partial` when it holds in some, `inconsistent` when it holds in none. The interpretive verdict for the corrected adaptive-KL arm is in `docs/w6_attribution.md` §1.4 and the report's analysis section.
 
 ## Table 4. C2: what does repeating the batch for K epochs buy?
 
@@ -83,10 +83,12 @@ Wall time is wall-clock on one host with one OMP/MKL thread per process and seve
 | Condition | Run directories |
 |---|---|
 | C1 `clip0.2` | `20261121-215526-109163_HalfCheetah-v4_seed0_clip0.2_full`, `20261121-222753-880489_HalfCheetah-v4_seed1_clip0.2_full`, `20261121-230012-819078_HalfCheetah-v4_seed2_clip0.2_full`, `20261121-215526-155533_Hopper-v4_seed0_clip0.2_full`, `20261121-223018-319976_Hopper-v4_seed1_clip0.2_full`, `20261121-230452-762856_Hopper-v4_seed2_clip0.2_full`, `20261121-215526-141378_Walker2d-v4_seed0_clip0.2_full`, `20261121-223024-522085_Walker2d-v4_seed1_clip0.2_full`, `20261121-230510-157697_Walker2d-v4_seed2_clip0.2_full` |
-| C1 `adaptiveKL` | `20261121-215526-114994_HalfCheetah-v4_seed0_adaptiveKL_full`, `20261121-222757-404490_HalfCheetah-v4_seed1_adaptiveKL_full`, `20261121-230031-179462_HalfCheetah-v4_seed2_adaptiveKL_full`, `20261121-215526-155533_Hopper-v4_seed0_adaptiveKL_full`, `20261121-223018-382754_Hopper-v4_seed1_adaptiveKL_full`, `20261121-230508-165306_Hopper-v4_seed2_adaptiveKL_full`, `20261121-215526-144460_Walker2d-v4_seed0_adaptiveKL_full`, `20261121-223035-470443_Walker2d-v4_seed1_adaptiveKL_full`, `20261121-230546-934875_Walker2d-v4_seed2_adaptiveKL_full` |
+| C1 `adaptiveKL` | `20261206-131119-755505_HalfCheetah-v4_seed0_adaptiveKL_klfix_full`, `20261206-131119-754818_HalfCheetah-v4_seed1_adaptiveKL_klfix_full`, `20261206-131119-745151_HalfCheetah-v4_seed2_adaptiveKL_klfix_full`, `20261206-131119-782245_Hopper-v4_seed0_adaptiveKL_klfix_full`, `20261206-131119-755505_Hopper-v4_seed1_adaptiveKL_klfix_full`, `20261206-131119-771869_Hopper-v4_seed2_adaptiveKL_klfix_full`, `20261206-131119-771869_Walker2d-v4_seed0_adaptiveKL_klfix_full`, `20261206-131119-771869_Walker2d-v4_seed1_adaptiveKL_klfix_full`, `20261206-131119-755505_Walker2d-v4_seed2_adaptiveKL_klfix_full` |
 | C1 `noclip` | `20261121-215526-138870_HalfCheetah-v4_seed0_noclip_full`, `20261121-222808-938252_HalfCheetah-v4_seed1_noclip_full`, `20261121-230044-488791_HalfCheetah-v4_seed2_noclip_full`, `20261121-215526-146475_Hopper-v4_seed0_noclip_full`, `20261121-223020-582010_Hopper-v4_seed1_noclip_full`, `20261121-230508-218045_Hopper-v4_seed2_noclip_full`, `20261121-215526-134976_Walker2d-v4_seed0_noclip_full`, `20261121-223056-852731_Walker2d-v4_seed1_noclip_full`, `20261121-230547-167876_Walker2d-v4_seed2_noclip_full` |
 | C2 `K=1` | `20261127-155118-732543_HalfCheetah-v4_seed0_clip0.2_k1_full`, `20261127-155118-814204_HalfCheetah-v4_seed1_clip0.2_k1_full`, `20261127-155118-882871_HalfCheetah-v4_seed2_clip0.2_k1_full`, `20261127-155118-984159_Hopper-v4_seed0_clip0.2_k1_full`, `20261127-155119-010752_Hopper-v4_seed1_clip0.2_k1_full`, `20261127-161123-653723_Hopper-v4_seed2_clip0.2_k1_full`, `20261127-161304-334454_Walker2d-v4_seed0_clip0.2_k1_full`, `20261127-162048-095134_Walker2d-v4_seed1_clip0.2_k1_full`, `20261127-162049-256889_Walker2d-v4_seed2_clip0.2_k1_full` |
 | C2 `K=10` | `20261127-155118-775521_HalfCheetah-v4_seed0_clip0.2_k10_full`, `20261127-155118-850393_HalfCheetah-v4_seed1_clip0.2_k10_full`, `20261127-155118-917468_HalfCheetah-v4_seed2_clip0.2_k10_full`, `20261127-155118-949549_Hopper-v4_seed0_clip0.2_k10_full`, `20261127-161118-456422_Hopper-v4_seed1_clip0.2_k10_full`, `20261127-161124-809787_Hopper-v4_seed2_clip0.2_k10_full`, `20261127-161313-694009_Walker2d-v4_seed0_clip0.2_k10_full`, `20261127-162048-128655_Walker2d-v4_seed1_clip0.2_k10_full`, `20261127-162224-063132_Walker2d-v4_seed2_clip0.2_k10_full` |
+
+The C1 `adaptiveKL` cells are under `experiments/w6/runs/`; every other C1/C2 cell is under `runs/`.
 
 ## Regenerate every derived artifact
 

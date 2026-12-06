@@ -67,6 +67,7 @@
       "Our runs use 3 of the 7 tasks (HalfCheetah, Hopper, Walker2d) and modern Gymnasium v4 environments, so the aggregate is a 3-task subset, not the paper's 7-task average."
     ]
   },
+  "kl_source": "w6",
   "c1": {
     "metric": "tail-10 raw training return, mean +- std over 3 seeds",
     "rows": [
@@ -85,14 +86,14 @@
             ]
           },
           "adaptiveKL": {
-            "mean": 596.2341229756673,
-            "std": 109.8083706121033,
+            "mean": 1790.4708455403645,
+            "std": 875.304363469073,
             "rank": 2,
-            "ratio": 0.3065471931842663,
+            "ratio": 0.9205508222833771,
             "runs": [
-              "20261121-215526-114994_HalfCheetah-v4_seed0_adaptiveKL_full",
-              "20261121-222757-404490_HalfCheetah-v4_seed1_adaptiveKL_full",
-              "20261121-230031-179462_HalfCheetah-v4_seed2_adaptiveKL_full"
+              "20261206-131119-755505_HalfCheetah-v4_seed0_adaptiveKL_klfix_full",
+              "20261206-131119-754818_HalfCheetah-v4_seed1_adaptiveKL_klfix_full",
+              "20261206-131119-745151_HalfCheetah-v4_seed2_adaptiveKL_klfix_full"
             ]
           },
           "noclip": {
@@ -114,8 +115,8 @@
           "clip0.2": {
             "mean": 1430.7165140787758,
             "std": 726.3365503695802,
-            "rank": 1,
-            "ratio": 1.0,
+            "rank": 2,
+            "ratio": 0.5319942213868013,
             "runs": [
               "20261121-215526-155533_Hopper-v4_seed0_clip0.2_full",
               "20261121-223018-319976_Hopper-v4_seed1_clip0.2_full",
@@ -123,21 +124,21 @@
             ]
           },
           "adaptiveKL": {
-            "mean": 479.64099973042806,
-            "std": 327.35539448527567,
-            "rank": 2,
-            "ratio": 0.3352453089138096,
+            "mean": 2689.3459676106772,
+            "std": 701.5868649452692,
+            "rank": 1,
+            "ratio": 1.0,
             "runs": [
-              "20261121-215526-155533_Hopper-v4_seed0_adaptiveKL_full",
-              "20261121-223018-382754_Hopper-v4_seed1_adaptiveKL_full",
-              "20261121-230508-165306_Hopper-v4_seed2_adaptiveKL_full"
+              "20261206-131119-782245_Hopper-v4_seed0_adaptiveKL_klfix_full",
+              "20261206-131119-755505_Hopper-v4_seed1_adaptiveKL_klfix_full",
+              "20261206-131119-771869_Hopper-v4_seed2_adaptiveKL_klfix_full"
             ]
           },
           "noclip": {
             "mean": 355.3939684549967,
             "std": 451.0476579223712,
             "rank": 3,
-            "ratio": 0.24840278626673387,
+            "ratio": 0.13214884687028308,
             "runs": [
               "20261121-215526-146475_Hopper-v4_seed0_noclip_full",
               "20261121-223020-582010_Hopper-v4_seed1_noclip_full",
@@ -152,8 +153,8 @@
           "clip0.2": {
             "mean": 2297.471506245931,
             "std": 718.4862348121495,
-            "rank": 1,
-            "ratio": 1.0,
+            "rank": 2,
+            "ratio": 0.7318801169864461,
             "runs": [
               "20261121-215526-141378_Walker2d-v4_seed0_clip0.2_full",
               "20261121-223024-522085_Walker2d-v4_seed1_clip0.2_full",
@@ -161,21 +162,21 @@
             ]
           },
           "adaptiveKL": {
-            "mean": 209.7859157681465,
-            "std": 181.16970287541835,
-            "rank": 3,
-            "ratio": 0.09131165074205284,
+            "mean": 3139.136387125651,
+            "std": 238.9019855841572,
+            "rank": 1,
+            "ratio": 1.0,
             "runs": [
-              "20261121-215526-144460_Walker2d-v4_seed0_adaptiveKL_full",
-              "20261121-223035-470443_Walker2d-v4_seed1_adaptiveKL_full",
-              "20261121-230546-934875_Walker2d-v4_seed2_adaptiveKL_full"
+              "20261206-131119-771869_Walker2d-v4_seed0_adaptiveKL_klfix_full",
+              "20261206-131119-771869_Walker2d-v4_seed1_adaptiveKL_klfix_full",
+              "20261206-131119-755505_Walker2d-v4_seed2_adaptiveKL_klfix_full"
             ]
           },
           "noclip": {
             "mean": 261.8960866858562,
             "std": 227.0180760819223,
-            "rank": 2,
-            "ratio": 0.11399318162330312,
+            "rank": 3,
+            "ratio": 0.08342934310212027,
             "runs": [
               "20261121-215526-134976_Walker2d-v4_seed0_noclip_full",
               "20261121-223056-852731_Walker2d-v4_seed1_noclip_full",
@@ -186,9 +187,9 @@
       }
     ],
     "normalised_mean": {
-      "clip0.2": 1.0,
-      "adaptiveKL": 0.24436805094670958,
-      "noclip": 0.18507320396929094
+      "clip0.2": 0.7546247794577492,
+      "adaptiveKL": 0.9735169407611256,
+      "noclip": 0.13613394466341308
     },
     "subclaims": [
       {
@@ -204,6 +205,15 @@
       },
       {
         "claim": "clipping (eps = 0.2) beats adaptive KL",
+        "held_in": 1,
+        "of": 3,
+        "environments": [
+          "HalfCheetah-v4"
+        ],
+        "status": "partial"
+      },
+      {
+        "claim": "adaptive KL beats no clipping",
         "held_in": 3,
         "of": 3,
         "environments": [
@@ -214,22 +224,11 @@
         "status": "consistent"
       },
       {
-        "claim": "adaptive KL beats no clipping",
-        "held_in": 2,
-        "of": 3,
-        "environments": [
-          "HalfCheetah-v4",
-          "Hopper-v4"
-        ],
-        "status": "partial"
-      },
-      {
         "claim": "the full ordering clip > adaptive KL > no clipping",
-        "held_in": 2,
+        "held_in": 1,
         "of": 3,
         "environments": [
-          "HalfCheetah-v4",
-          "Hopper-v4"
+          "HalfCheetah-v4"
         ],
         "status": "partial"
       }
