@@ -153,8 +153,9 @@ W4 没有做的事：不跑 C3 的 K 扫描（W5 的事）；不重跑 C1（W3 �
 
 - [x] `docs/report.pdf` 定稿（`scripts/build_report.py` 可重建；无 CJK、图表齐全）
 - [x] `v1.0` annotated tag（本提交后立即打）
+- [x] fresh-env 复现检查：干净 clone + 新 venv，smoke / 1M 步 / 44 tests 全部通过（`docs/repro_check.md`）
 - [ ] 展示 deck：20 页 + 两张架构图 + Q&A 卡 + 12 分钟精简版
-- [ ] 非本组同学照 README 从零走通一次（换机器验证）
+- [ ] 非本组同学人工走通（机械检查已完成，仍建议一位同学/助教实际点一遍）
 
 ## W1 详细清单（历史）
 

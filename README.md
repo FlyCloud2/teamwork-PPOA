@@ -16,7 +16,8 @@
 > [`docs/w4_c2.md`](docs/w4_c2.md)，W5 K 扫描见 [`docs/w5_extension.md`](docs/w5_extension.md)，
 > 生成的对比表见 [`docs/paper_vs_ours.md`](docs/paper_vs_ours.md)，基线见
 > [`docs/w2_baseline.md`](docs/w2_baseline.md)，报告见 [`docs/report.md`](docs/report.md)
-> 与 [`docs/report.pdf`](docs/report.pdf)。英文版见 [`docs/README.en.md`](docs/README.en.md)。
+> 与 [`docs/report.pdf`](docs/report.pdf)；从零复现检查见
+> [`docs/repro_check.md`](docs/repro_check.md)。英文版见 [`docs/README.en.md`](docs/README.en.md)。
 
 ## 论文主张是什么，我们检验什么
 
@@ -75,7 +76,11 @@ python -m pip install -r requirements-lock.txt
 python scripts/run.py --env HalfCheetah-v4 --seed 0 --variant clip0.2 --smoke --threads 1
 python scripts/plot.py --run runs/<run_id> --out figures/smoke_HalfCheetah.png
 
+# 单次完整主实验（约 20–40 分钟）；用独立证据根，避免污染已提交的 runs/
+python scripts/run.py --env HalfCheetah-v4 --seed 0 --variant clip0.2 --threads 1 --output-root experiments/local
+
 # W2：三个独立进程并行；资源有限时用 --jobs 1
+# 重跑时加 --output-root experiments/local，避免污染已提交的 runs/
 python scripts/run_baseline.py --jobs 3 --threads 1
 python scripts/verify_runs.py --baseline
 python scripts/plot.py --baseline --out figures/w2_baseline.png
@@ -111,8 +116,13 @@ python -m unittest discover -s tests -v
 
 | 命令 | 步数 | 预期耗时 | 产出 |
 |---|---|---|---|
-| `run.py --smoke` | 20,000（10 次更新） | 本机约 91 秒（含启动） | `runs/<id>/progress.csv`（10 行）、`config.json`、`stdout.log` |
-| `run.py`（完整） | 精确 1,000,000 | 以每个 run 的 `wall_time_s` 为准 | 489 次更新，末批 576 步；每次一行 |
+| `run.py --smoke` | 20,000（10 次更新） | 约 30–90 秒（视机器） | `runs/<id>/progress.csv`（10 行）、`config.json`、`stdout.log` |
+| `run.py`（完整） | 精确 1,000,000 | 约 20–40 分钟（视机器） | 489 次更新，末批 576 步；每次一行 |
+
+> `runs/` 是已提交的 C1/C2 证据。重跑完整实验（包括 W2 矩阵）请加
+> `--output-root experiments/local`：把所有新 run 写进 `runs/` 会让同一个 cell 出现两个 run，
+> `summarize_c1.py` / `make_table.py` 会报 "expected exactly one run" 并拒绝汇总。
+> 快速开始里的 smoke 不受影响（`_smoke` 不参与 C1 选择）。
 
 `scripts/run.py --help` 展示全部训练参数，例如 `--learning-rate`、`--num-envs`、`--num-steps`、`--num-minibatches`、`--update-epochs`、`--gamma`、`--gae-lambda`、`--hidden-sizes`、`--activation`、`--adam-eps`，以及 `--anneal-lr false` 等布尔开关。参数由 runner 和训练器共享同一解析定义；`config.json` 保存实际传入值、实际步数、源码 SHA-256、依赖版本与状态。`--dry-run` 只打印配置，不创建运行证据。
 
@@ -182,6 +192,7 @@ docs/w6_attribution.md         W6 根因、修复、A1/A2 结果与逐种子溯�
 docs/paper_vs_ours.md          （生成）Paper vs Ours 表，勿手改
 docs/report.md                 v1.0 报告：W6 修正、Conclusion、贡献表（md）
 docs/report.pdf                v1.0 报告 PDF（由 build_report.py 生成）
+docs/repro_check.md            从零复现检查：干净 clone + 新 venv 的实测记录
 runs/                          提交进仓库的证据，一个 run 一个目录
 logs/runs.csv                  所有 run 的索引
 experiments/w5/                W5 独立 36 次完整 runs/、logs/runs.csv、验收清单和环境快照

@@ -24,7 +24,8 @@ survives our own measurements.
 > Evidence: [C1 history](w3_c1.md), [W6 attribution](w6_attribution.md),
 > [C2](w4_c2.md), the [W5 K sweep](w5_extension.md), the generated
 > [Paper vs Ours](paper_vs_ours.md) tables, the [W2 baseline](w2_baseline.md),
-> the [report](report.md) and [report PDF](report.pdf).
+> the [report](report.md) and [report PDF](report.pdf). A fresh-clone/fresh-venv
+> reproduction check is recorded in [repro_check.md](repro_check.md).
 
 ## What the paper claims, and what we test
 
@@ -94,7 +95,12 @@ actual test machine. Follow [setup notes](setup.md). Runtime versions are in
 python -m pip install -r requirements-lock.txt
 python scripts/run.py --env HalfCheetah-v4 --seed 0 --variant clip0.2 --smoke --threads 1
 python scripts/plot.py --run runs/<run_id> --out figures/smoke.png
+
+# One full experiment (about 20-40 minutes); use a separate evidence root
+python scripts/run.py --env HalfCheetah-v4 --seed 0 --variant clip0.2 --threads 1 --output-root experiments/local
+
 python -m unittest discover -s tests -v
+# Re-running? add --output-root experiments/local to avoid duplicating the committed runs/
 python scripts/run_baseline.py --jobs 3 --threads 1
 python scripts/verify_runs.py --baseline
 python scripts/plot.py --baseline --out figures/w2_baseline.png
@@ -148,8 +154,15 @@ fails when unavailable. No CUDA performance comparison is claimed.
 The smoke run consumes exactly 20,000 steps (10 updates); the full run consumes
 exactly 1,000,000 steps (489 updates). The last full-run rollout has 576 samples
 and 32 minibatches of 18 samples. This differs from the vendored floor-budget
-loop; see [deviations](deviations.md). The measured smoke took approximately
-91 seconds including startup; full-run durations are recorded in their configs.
+loop; see [deviations](deviations.md). The smoke took about 30-90 seconds
+including startup depending on the host; full-run durations are recorded in
+their configs.
+
+> `runs/` holds the committed C1/C2 evidence. Add `--output-root experiments/local`
+> when re-running a full experiment (including the W2 matrix): a second run for the
+> same cell makes `summarize_c1.py` / `make_table.py` fail with
+> "expected exactly one run". Smoke runs are excluded from the C1 selection, so the
+> quick-start smoke does not need this.
 
 `python scripts/run.py --help` lists all exposed training flags, including epoch
 count, rollout shape, optimizer, GAE, clipping, network widths/activation and

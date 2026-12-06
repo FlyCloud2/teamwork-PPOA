@@ -176,3 +176,23 @@ No training run was re-executed for this pass and no raw artifact under `runs/`,
 report is read from the committed JSON/CSV evidence. The full 44-test suite passes
 in the pinned Python 3.10 environment (`Ran 44 tests ... OK`). Human review/sign-off
 of the final text remains pending and is not asserted here.
+
+## 2026-12-07: fresh-environment reproduction check
+
+At 伍俊晔's request an AI assistant ran the "from zero" check on the published v1.0
+repository: a clean clone into a neutral path outside the development checkout, a new
+Python 3.10.22 venv with no inherited packages, `pip install -r requirements-lock.txt`
+from PyPI, the README smoke, one full 1,000,000-step run, the 44-test suite and the
+baseline verification. The record is `docs/repro_check.md`.
+
+The full run completed in 1,402.7 s (489 updates); its `progress.csv` matched the
+committed W2 baseline on every column except `wall_time_s` (489/489 rows, tail-10
+1421.16 on both). The 44 tests passed in 37.1 s. The check found one README gap:
+re-running a full experiment into `runs/` gives a duplicate cell and makes
+`summarize_c1.py` / `make_table.py` refuse to aggregate. The README now documents
+`--output-root experiments/local`, and the smoke-time estimate was changed from
+"about 91 seconds" to a host-dependent 30-90 seconds.
+
+No tracked source, run artifact or experiment file in the published repository was
+modified by the check; the clone, venv and logs live outside it. Human sign-off of
+this record remains pending.
