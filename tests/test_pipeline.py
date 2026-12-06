@@ -168,6 +168,32 @@ class EvidenceTests(unittest.TestCase):
             with (Path(directory) / "logs/runs.csv").open() as handle:
                 self.assertEqual(next(csv.DictReader(handle))["status"], "failed")
 
+    def test_kl_penalty_backpropagates_beta_gradient(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            env = dict(**__import__("os").environ, OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
+            kl_values = {}
+            for beta in ("1.0", "100.0"):
+                csv_path = root / f"beta_{beta}" / "progress.csv"
+                tb_path = root / f"beta_{beta}" / "tb"
+                result = subprocess.run(
+                    [
+                        sys.executable, str(REPO / "src/ppo_continuous_action.py"),
+                        "--env-id", "HalfCheetah-v4", "--seed", "0",
+                        "--total-timesteps", "128", "--num-steps", "64",
+                        "--num-minibatches", "4", "--update-epochs", "3",
+                        "--surrogate", "kl-penalty", "--kl-coef", beta,
+                        "--kl-target", "0.01", "--csv-out", str(csv_path),
+                        "--tb-out", str(tb_path),
+                    ],
+                    cwd=REPO, env=env, capture_output=True, text=True, errors="replace",
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                with csv_path.open(encoding="utf-8", newline="") as handle:
+                    rows = list(csv.DictReader(handle))
+                kl_values[beta] = (float(rows[-1]["policy_loss"]), float(rows[-1]["approx_kl"]))
+            self.assertNotEqual(kl_values["1.0"], kl_values["100.0"])
+
 
 if __name__ == "__main__":
     unittest.main()

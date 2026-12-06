@@ -1,0 +1,1668 @@
+device=cpu, torch_threads=1
+global_step=1000, episodic_return=[-424.13617]
+global_step=2000, episodic_return=[-352.33905]
+SPS: 622
+global_step=3000, episodic_return=[-303.8893]
+global_step=4000, episodic_return=[-440.38303]
+SPS: 647
+global_step=5000, episodic_return=[-292.35168]
+global_step=6000, episodic_return=[-207.36703]
+SPS: 659
+global_step=7000, episodic_return=[-319.8683]
+global_step=8000, episodic_return=[-301.85812]
+SPS: 667
+global_step=9000, episodic_return=[-363.21042]
+global_step=10000, episodic_return=[-217.55028]
+SPS: 670
+global_step=11000, episodic_return=[-241.87265]
+global_step=12000, episodic_return=[-21.05715]
+SPS: 671
+global_step=13000, episodic_return=[-282.55887]
+global_step=14000, episodic_return=[-287.3459]
+[kl-penalty] update=7 measured_kl=0.015933 beta 1.000000 -> 2.000000
+SPS: 677
+global_step=15000, episodic_return=[-343.61386]
+global_step=16000, episodic_return=[-242.21236]
+[kl-penalty] update=8 measured_kl=0.006337 beta 2.000000 -> 1.000000
+SPS: 680
+global_step=17000, episodic_return=[-229.48982]
+global_step=18000, episodic_return=[-393.5771]
+SPS: 679
+global_step=19000, episodic_return=[-292.12152]
+global_step=20000, episodic_return=[-332.21057]
+SPS: 682
+global_step=21000, episodic_return=[-452.70844]
+global_step=22000, episodic_return=[-298.4929]
+SPS: 683
+global_step=23000, episodic_return=[-216.55153]
+global_step=24000, episodic_return=[-237.63948]
+SPS: 682
+global_step=25000, episodic_return=[-162.00488]
+global_step=26000, episodic_return=[-315.62958]
+SPS: 685
+global_step=27000, episodic_return=[-239.578]
+global_step=28000, episodic_return=[-144.278]
+SPS: 688
+global_step=29000, episodic_return=[-242.91035]
+global_step=30000, episodic_return=[-306.9273]
+SPS: 686
+global_step=31000, episodic_return=[-212.45493]
+global_step=32000, episodic_return=[-216.77972]
+SPS: 688
+global_step=33000, episodic_return=[-269.84344]
+global_step=34000, episodic_return=[-226.68465]
+[kl-penalty] update=17 measured_kl=0.019976 beta 1.000000 -> 2.000000
+SPS: 687
+global_step=35000, episodic_return=[-219.6587]
+global_step=36000, episodic_return=[-95.64874]
+[kl-penalty] update=18 measured_kl=0.005987 beta 2.000000 -> 1.000000
+SPS: 688
+global_step=37000, episodic_return=[-375.80933]
+global_step=38000, episodic_return=[-171.98935]
+[kl-penalty] update=19 measured_kl=0.016288 beta 1.000000 -> 2.000000
+SPS: 689
+global_step=39000, episodic_return=[-211.38362]
+global_step=40000, episodic_return=[-228.1931]
+[kl-penalty] update=20 measured_kl=0.004713 beta 2.000000 -> 1.000000
+SPS: 691
+global_step=41000, episodic_return=[-207.37526]
+global_step=42000, episodic_return=[-115.58968]
+global_step=43000, episodic_return=[-256.64117]
+SPS: 692
+global_step=44000, episodic_return=[-227.44756]
+global_step=45000, episodic_return=[-190.3425]
+[kl-penalty] update=22 measured_kl=0.015884 beta 1.000000 -> 2.000000
+SPS: 692
+global_step=46000, episodic_return=[-136.42409]
+global_step=47000, episodic_return=[-109.16891]
+[kl-penalty] update=23 measured_kl=0.004227 beta 2.000000 -> 1.000000
+SPS: 692
+global_step=48000, episodic_return=[-167.39374]
+global_step=49000, episodic_return=[-105.7524]
+[kl-penalty] update=24 measured_kl=0.016121 beta 1.000000 -> 2.000000
+SPS: 692
+global_step=50000, episodic_return=[20.093979]
+global_step=51000, episodic_return=[-130.00984]
+[kl-penalty] update=25 measured_kl=0.004940 beta 2.000000 -> 1.000000
+SPS: 693
+global_step=52000, episodic_return=[-127.96381]
+global_step=53000, episodic_return=[-154.70538]
+[kl-penalty] update=26 measured_kl=0.015091 beta 1.000000 -> 2.000000
+SPS: 693
+global_step=54000, episodic_return=[-81.51816]
+global_step=55000, episodic_return=[-366.59186]
+[kl-penalty] update=27 measured_kl=0.004644 beta 2.000000 -> 1.000000
+SPS: 694
+global_step=56000, episodic_return=[8.236418]
+global_step=57000, episodic_return=[-225.09126]
+[kl-penalty] update=28 measured_kl=0.017693 beta 1.000000 -> 2.000000
+SPS: 695
+global_step=58000, episodic_return=[-380.61407]
+global_step=59000, episodic_return=[-59.262295]
+[kl-penalty] update=29 measured_kl=0.005518 beta 2.000000 -> 1.000000
+SPS: 695
+global_step=60000, episodic_return=[-213.29485]
+global_step=61000, episodic_return=[-70.73056]
+[kl-penalty] update=30 measured_kl=0.015941 beta 1.000000 -> 2.000000
+SPS: 694
+global_step=62000, episodic_return=[-252.69295]
+global_step=63000, episodic_return=[-31.214943]
+SPS: 695
+global_step=64000, episodic_return=[37.036247]
+global_step=65000, episodic_return=[-64.21929]
+[kl-penalty] update=32 measured_kl=0.006110 beta 2.000000 -> 1.000000
+SPS: 696
+global_step=66000, episodic_return=[-290.59317]
+global_step=67000, episodic_return=[-77.684875]
+[kl-penalty] update=33 measured_kl=0.016708 beta 1.000000 -> 2.000000
+SPS: 696
+global_step=68000, episodic_return=[55.484123]
+global_step=69000, episodic_return=[-94.49054]
+[kl-penalty] update=34 measured_kl=0.005761 beta 2.000000 -> 1.000000
+SPS: 697
+global_step=70000, episodic_return=[-5.8392344]
+global_step=71000, episodic_return=[197.52332]
+SPS: 697
+global_step=72000, episodic_return=[-70.67773]
+global_step=73000, episodic_return=[-137.28735]
+[kl-penalty] update=36 measured_kl=0.017808 beta 1.000000 -> 2.000000
+SPS: 698
+global_step=74000, episodic_return=[9.338528]
+global_step=75000, episodic_return=[154.89265]
+[kl-penalty] update=37 measured_kl=0.004758 beta 2.000000 -> 1.000000
+SPS: 698
+global_step=76000, episodic_return=[-70.34186]
+global_step=77000, episodic_return=[144.25444]
+SPS: 698
+global_step=78000, episodic_return=[-195.43486]
+global_step=79000, episodic_return=[269.58444]
+[kl-penalty] update=39 measured_kl=0.015700 beta 1.000000 -> 2.000000
+SPS: 698
+global_step=80000, episodic_return=[121.367516]
+global_step=81000, episodic_return=[154.26451]
+[kl-penalty] update=40 measured_kl=0.006412 beta 2.000000 -> 1.000000
+SPS: 698
+global_step=82000, episodic_return=[-202.8186]
+global_step=83000, episodic_return=[118.7679]
+SPS: 699
+global_step=84000, episodic_return=[-16.307846]
+global_step=85000, episodic_return=[255.97157]
+global_step=86000, episodic_return=[69.86559]
+[kl-penalty] update=42 measured_kl=0.017829 beta 1.000000 -> 2.000000
+SPS: 699
+global_step=87000, episodic_return=[112.00526]
+global_step=88000, episodic_return=[-299.90152]
+SPS: 699
+global_step=89000, episodic_return=[174.78993]
+global_step=90000, episodic_return=[96.466484]
+SPS: 699
+global_step=91000, episodic_return=[-290.50406]
+global_step=92000, episodic_return=[205.58217]
+[kl-penalty] update=45 measured_kl=0.006432 beta 2.000000 -> 1.000000
+SPS: 699
+global_step=93000, episodic_return=[287.67136]
+global_step=94000, episodic_return=[360.41815]
+SPS: 699
+global_step=95000, episodic_return=[-118.125404]
+global_step=96000, episodic_return=[-254.12712]
+SPS: 700
+global_step=97000, episodic_return=[264.2306]
+global_step=98000, episodic_return=[93.151924]
+SPS: 700
+global_step=99000, episodic_return=[247.26599]
+global_step=100000, episodic_return=[113.31315]
+[kl-penalty] update=49 measured_kl=0.015457 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=101000, episodic_return=[362.49432]
+global_step=102000, episodic_return=[395.1211]
+SPS: 699
+global_step=103000, episodic_return=[249.43279]
+global_step=104000, episodic_return=[127.43806]
+SPS: 699
+global_step=105000, episodic_return=[535.1207]
+global_step=106000, episodic_return=[394.4806]
+[kl-penalty] update=52 measured_kl=0.006551 beta 2.000000 -> 1.000000
+SPS: 698
+global_step=107000, episodic_return=[-151.2829]
+global_step=108000, episodic_return=[490.4051]
+[kl-penalty] update=53 measured_kl=0.020117 beta 1.000000 -> 2.000000
+SPS: 698
+global_step=109000, episodic_return=[484.85693]
+global_step=110000, episodic_return=[291.72913]
+[kl-penalty] update=54 measured_kl=0.005965 beta 2.000000 -> 1.000000
+SPS: 698
+global_step=111000, episodic_return=[333.3596]
+global_step=112000, episodic_return=[531.53394]
+[kl-penalty] update=55 measured_kl=0.015259 beta 1.000000 -> 2.000000
+SPS: 698
+global_step=113000, episodic_return=[468.07867]
+global_step=114000, episodic_return=[460.72958]
+[kl-penalty] update=56 measured_kl=0.005863 beta 2.000000 -> 1.000000
+SPS: 698
+global_step=115000, episodic_return=[-7.3578234]
+global_step=116000, episodic_return=[539.96735]
+[kl-penalty] update=57 measured_kl=0.018640 beta 1.000000 -> 2.000000
+SPS: 698
+global_step=117000, episodic_return=[551.1766]
+global_step=118000, episodic_return=[606.8785]
+SPS: 698
+global_step=119000, episodic_return=[651.18384]
+global_step=120000, episodic_return=[647.742]
+[kl-penalty] update=59 measured_kl=0.005291 beta 2.000000 -> 1.000000
+SPS: 699
+global_step=121000, episodic_return=[521.54944]
+global_step=122000, episodic_return=[524.82874]
+[kl-penalty] update=60 measured_kl=0.015312 beta 1.000000 -> 2.000000
+SPS: 699
+global_step=123000, episodic_return=[93.29598]
+global_step=124000, episodic_return=[514.2999]
+SPS: 698
+global_step=125000, episodic_return=[590.4881]
+global_step=126000, episodic_return=[561.49603]
+[kl-penalty] update=62 measured_kl=0.006332 beta 2.000000 -> 1.000000
+SPS: 699
+global_step=127000, episodic_return=[639.40765]
+global_step=128000, episodic_return=[-133.31541]
+global_step=129000, episodic_return=[642.0184]
+[kl-penalty] update=63 measured_kl=0.017256 beta 1.000000 -> 2.000000
+SPS: 699
+global_step=130000, episodic_return=[539.3673]
+global_step=131000, episodic_return=[821.46875]
+SPS: 699
+global_step=132000, episodic_return=[537.64813]
+global_step=133000, episodic_return=[563.8628]
+[kl-penalty] update=65 measured_kl=0.006371 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=134000, episodic_return=[477.25662]
+global_step=135000, episodic_return=[537.1828]
+[kl-penalty] update=66 measured_kl=0.017656 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=136000, episodic_return=[701.26544]
+global_step=137000, episodic_return=[660.0893]
+[kl-penalty] update=67 measured_kl=0.006020 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=138000, episodic_return=[737.17834]
+global_step=139000, episodic_return=[843.92]
+SPS: 699
+global_step=140000, episodic_return=[834.7096]
+global_step=141000, episodic_return=[46.653522]
+[kl-penalty] update=69 measured_kl=0.015418 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=142000, episodic_return=[-78.61308]
+global_step=143000, episodic_return=[697.6532]
+[kl-penalty] update=70 measured_kl=0.006656 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=144000, episodic_return=[829.4068]
+global_step=145000, episodic_return=[825.46967]
+[kl-penalty] update=71 measured_kl=0.015890 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=146000, episodic_return=[798.4413]
+global_step=147000, episodic_return=[846.842]
+[kl-penalty] update=72 measured_kl=0.006656 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=148000, episodic_return=[747.89056]
+global_step=149000, episodic_return=[900.6114]
+[kl-penalty] update=73 measured_kl=0.017710 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=150000, episodic_return=[759.8934]
+global_step=151000, episodic_return=[968.8435]
+[kl-penalty] update=74 measured_kl=0.006657 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=152000, episodic_return=[865.8427]
+global_step=153000, episodic_return=[708.7812]
+[kl-penalty] update=75 measured_kl=0.015617 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=154000, episodic_return=[824.66455]
+global_step=155000, episodic_return=[906.3346]
+[kl-penalty] update=76 measured_kl=0.006541 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=156000, episodic_return=[-10.449286]
+global_step=157000, episodic_return=[195.2885]
+[kl-penalty] update=77 measured_kl=0.015798 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=158000, episodic_return=[-205.75232]
+global_step=159000, episodic_return=[774.02]
+[kl-penalty] update=78 measured_kl=0.006412 beta 2.000000 -> 1.000000
+SPS: 701
+global_step=160000, episodic_return=[782.8144]
+global_step=161000, episodic_return=[872.89813]
+[kl-penalty] update=79 measured_kl=0.016127 beta 1.000000 -> 2.000000
+SPS: 701
+global_step=162000, episodic_return=[1029.8029]
+global_step=163000, episodic_return=[3.6415856]
+[kl-penalty] update=80 measured_kl=0.005864 beta 2.000000 -> 1.000000
+SPS: 701
+global_step=164000, episodic_return=[920.5699]
+global_step=165000, episodic_return=[950.9614]
+SPS: 701
+global_step=166000, episodic_return=[1018.18335]
+global_step=167000, episodic_return=[941.6827]
+[kl-penalty] update=82 measured_kl=0.016354 beta 1.000000 -> 2.000000
+SPS: 701
+global_step=168000, episodic_return=[976.9626]
+global_step=169000, episodic_return=[1115.8535]
+[kl-penalty] update=83 measured_kl=0.005606 beta 2.000000 -> 1.000000
+SPS: 701
+global_step=170000, episodic_return=[865.4601]
+global_step=171000, episodic_return=[944.5823]
+global_step=172000, episodic_return=[540.97675]
+SPS: 701
+global_step=173000, episodic_return=[260.8965]
+global_step=174000, episodic_return=[814.08136]
+[kl-penalty] update=85 measured_kl=0.015900 beta 1.000000 -> 2.000000
+SPS: 701
+global_step=175000, episodic_return=[944.36646]
+global_step=176000, episodic_return=[789.9687]
+SPS: 700
+global_step=177000, episodic_return=[-274.4406]
+global_step=178000, episodic_return=[1281.0892]
+SPS: 700
+global_step=179000, episodic_return=[457.43243]
+global_step=180000, episodic_return=[1141.4657]
+SPS: 700
+global_step=181000, episodic_return=[1019.7178]
+global_step=182000, episodic_return=[1190.0925]
+[kl-penalty] update=89 measured_kl=0.005447 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=183000, episodic_return=[1118.5944]
+global_step=184000, episodic_return=[937.0685]
+[kl-penalty] update=90 measured_kl=0.016314 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=185000, episodic_return=[253.96913]
+global_step=186000, episodic_return=[-131.54793]
+SPS: 700
+global_step=187000, episodic_return=[1110.8273]
+global_step=188000, episodic_return=[981.0959]
+SPS: 700
+global_step=189000, episodic_return=[1014.10266]
+global_step=190000, episodic_return=[206.84932]
+SPS: 700
+global_step=191000, episodic_return=[1164.2142]
+global_step=192000, episodic_return=[148.65652]
+SPS: 700
+global_step=193000, episodic_return=[1077.8591]
+global_step=194000, episodic_return=[355.01758]
+SPS: 700
+global_step=195000, episodic_return=[1124.5312]
+global_step=196000, episodic_return=[1244.8424]
+SPS: 700
+global_step=197000, episodic_return=[1074.191]
+global_step=198000, episodic_return=[982.9227]
+[kl-penalty] update=97 measured_kl=0.006626 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=199000, episodic_return=[416.00772]
+global_step=200000, episodic_return=[1140.2056]
+[kl-penalty] update=98 measured_kl=0.016425 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=201000, episodic_return=[1111.6342]
+global_step=202000, episodic_return=[558.71716]
+SPS: 700
+global_step=203000, episodic_return=[1245.7083]
+global_step=204000, episodic_return=[1060.772]
+[kl-penalty] update=100 measured_kl=0.005640 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=205000, episodic_return=[1102.7506]
+global_step=206000, episodic_return=[684.6497]
+[kl-penalty] update=101 measured_kl=0.020376 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=207000, episodic_return=[1143.6572]
+global_step=208000, episodic_return=[1256.5605]
+[kl-penalty] update=102 measured_kl=0.006408 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=209000, episodic_return=[945.53284]
+global_step=210000, episodic_return=[1152.3375]
+[kl-penalty] update=103 measured_kl=0.021698 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=211000, episodic_return=[1292.0046]
+global_step=212000, episodic_return=[887.04724]
+SPS: 701
+global_step=213000, episodic_return=[1322.2548]
+global_step=214000, episodic_return=[1449.6057]
+global_step=215000, episodic_return=[-68.26954]
+SPS: 700
+global_step=216000, episodic_return=[1196.7546]
+global_step=217000, episodic_return=[212.8344]
+SPS: 701
+global_step=218000, episodic_return=[1508.6292]
+global_step=219000, episodic_return=[1293.1001]
+SPS: 700
+global_step=220000, episodic_return=[46.814373]
+global_step=221000, episodic_return=[1423.2963]
+SPS: 700
+global_step=222000, episodic_return=[1367.4626]
+global_step=223000, episodic_return=[-185.87094]
+SPS: 701
+global_step=224000, episodic_return=[293.82162]
+global_step=225000, episodic_return=[1504.9062]
+SPS: 701
+global_step=226000, episodic_return=[1221.8907]
+global_step=227000, episodic_return=[1276.5522]
+SPS: 701
+global_step=228000, episodic_return=[1001.70026]
+global_step=229000, episodic_return=[1444.1528]
+[kl-penalty] update=112 measured_kl=0.006545 beta 2.000000 -> 1.000000
+SPS: 701
+global_step=230000, episodic_return=[1274.2963]
+global_step=231000, episodic_return=[22.463175]
+[kl-penalty] update=113 measured_kl=0.022220 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=232000, episodic_return=[1590.71]
+global_step=233000, episodic_return=[740.3902]
+[kl-penalty] update=114 measured_kl=0.006498 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=234000, episodic_return=[1444.3259]
+global_step=235000, episodic_return=[1430.7747]
+[kl-penalty] update=115 measured_kl=0.016381 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=236000, episodic_return=[1272.4331]
+global_step=237000, episodic_return=[51.718227]
+SPS: 700
+global_step=238000, episodic_return=[1456.3485]
+global_step=239000, episodic_return=[1229.3481]
+SPS: 699
+global_step=240000, episodic_return=[1638.5133]
+global_step=241000, episodic_return=[1430.2148]
+SPS: 700
+global_step=242000, episodic_return=[229.97128]
+global_step=243000, episodic_return=[1385.421]
+SPS: 700
+global_step=244000, episodic_return=[1395.1222]
+global_step=245000, episodic_return=[1528.5482]
+SPS: 699
+global_step=246000, episodic_return=[1526.5188]
+global_step=247000, episodic_return=[1603.9801]
+SPS: 700
+global_step=248000, episodic_return=[334.81345]
+global_step=249000, episodic_return=[1482.6013]
+SPS: 700
+global_step=250000, episodic_return=[1402.4763]
+global_step=251000, episodic_return=[1725.9374]
+SPS: 700
+global_step=252000, episodic_return=[1403.5988]
+global_step=253000, episodic_return=[1417.0159]
+SPS: 700
+global_step=254000, episodic_return=[313.21255]
+global_step=255000, episodic_return=[1501.9984]
+global_step=256000, episodic_return=[1494.983]
+SPS: 700
+global_step=257000, episodic_return=[1658.0586]
+global_step=258000, episodic_return=[1107.6163]
+SPS: 700
+global_step=259000, episodic_return=[1248.6912]
+global_step=260000, episodic_return=[1343.368]
+[kl-penalty] update=127 measured_kl=0.006641 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=261000, episodic_return=[1579.8588]
+global_step=262000, episodic_return=[1445.2494]
+[kl-penalty] update=128 measured_kl=0.016167 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=263000, episodic_return=[1634.3424]
+global_step=264000, episodic_return=[1490.1896]
+SPS: 700
+global_step=265000, episodic_return=[1534.295]
+global_step=266000, episodic_return=[1596.1648]
+SPS: 700
+global_step=267000, episodic_return=[1023.2084]
+global_step=268000, episodic_return=[664.42303]
+SPS: 700
+global_step=269000, episodic_return=[1763.214]
+global_step=270000, episodic_return=[1736.3293]
+SPS: 700
+global_step=271000, episodic_return=[1556.2715]
+global_step=272000, episodic_return=[1674.251]
+SPS: 700
+global_step=273000, episodic_return=[158.83998]
+global_step=274000, episodic_return=[192.73112]
+SPS: 700
+global_step=275000, episodic_return=[1647.953]
+global_step=276000, episodic_return=[1725.5912]
+SPS: 700
+global_step=277000, episodic_return=[1674.8441]
+global_step=278000, episodic_return=[1633.4604]
+SPS: 700
+global_step=279000, episodic_return=[230.42957]
+global_step=280000, episodic_return=[1486.1661]
+SPS: 700
+global_step=281000, episodic_return=[1649.6705]
+global_step=282000, episodic_return=[1821.8485]
+SPS: 701
+global_step=283000, episodic_return=[420.8568]
+global_step=284000, episodic_return=[1689.1707]
+SPS: 700
+global_step=285000, episodic_return=[1610.5383]
+global_step=286000, episodic_return=[1763.8657]
+SPS: 700
+global_step=287000, episodic_return=[126.466446]
+global_step=288000, episodic_return=[1687.8854]
+SPS: 700
+global_step=289000, episodic_return=[1886.8273]
+global_step=290000, episodic_return=[1525.0409]
+SPS: 700
+global_step=291000, episodic_return=[1520.3883]
+global_step=292000, episodic_return=[1660.828]
+SPS: 700
+global_step=293000, episodic_return=[1565.3682]
+global_step=294000, episodic_return=[1716.5533]
+SPS: 700
+global_step=295000, episodic_return=[615.8515]
+global_step=296000, episodic_return=[609.7674]
+SPS: 700
+global_step=297000, episodic_return=[1571.3416]
+global_step=298000, episodic_return=[1761.1497]
+global_step=299000, episodic_return=[1576.6067]
+SPS: 700
+global_step=300000, episodic_return=[-193.70401]
+global_step=301000, episodic_return=[1732.3081]
+SPS: 700
+global_step=302000, episodic_return=[1796.2738]
+global_step=303000, episodic_return=[1895.9896]
+SPS: 700
+global_step=304000, episodic_return=[1785.873]
+global_step=305000, episodic_return=[1755.535]
+SPS: 700
+global_step=306000, episodic_return=[1862.4321]
+global_step=307000, episodic_return=[1156.849]
+SPS: 700
+global_step=308000, episodic_return=[562.62555]
+global_step=309000, episodic_return=[422.6489]
+SPS: 700
+global_step=310000, episodic_return=[1806.5009]
+global_step=311000, episodic_return=[1783.6395]
+SPS: 700
+global_step=312000, episodic_return=[1920.169]
+global_step=313000, episodic_return=[1914.1915]
+SPS: 700
+global_step=314000, episodic_return=[1649.6215]
+global_step=315000, episodic_return=[1682.0748]
+[kl-penalty] update=154 measured_kl=0.006453 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=316000, episodic_return=[1712.4698]
+global_step=317000, episodic_return=[1076.5067]
+[kl-penalty] update=155 measured_kl=0.015663 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=318000, episodic_return=[990.68536]
+global_step=319000, episodic_return=[1922.7521]
+SPS: 700
+global_step=320000, episodic_return=[1969.0566]
+global_step=321000, episodic_return=[811.7077]
+SPS: 700
+global_step=322000, episodic_return=[1886.6893]
+global_step=323000, episodic_return=[1740.3329]
+[kl-penalty] update=158 measured_kl=0.006361 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=324000, episodic_return=[1945.258]
+global_step=325000, episodic_return=[1198.652]
+[kl-penalty] update=159 measured_kl=0.018722 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=326000, episodic_return=[1403.8262]
+global_step=327000, episodic_return=[2188.6401]
+SPS: 700
+global_step=328000, episodic_return=[1963.1921]
+global_step=329000, episodic_return=[1877.6075]
+SPS: 700
+global_step=330000, episodic_return=[345.16486]
+global_step=331000, episodic_return=[1899.8004]
+SPS: 700
+global_step=332000, episodic_return=[1921.2594]
+global_step=333000, episodic_return=[1785.3787]
+SPS: 700
+global_step=334000, episodic_return=[1979.7386]
+global_step=335000, episodic_return=[2012.5089]
+[kl-penalty] update=164 measured_kl=0.006155 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=336000, episodic_return=[581.351]
+global_step=337000, episodic_return=[1866.3505]
+SPS: 700
+global_step=338000, episodic_return=[1029.0448]
+global_step=339000, episodic_return=[1911.6113]
+[kl-penalty] update=166 measured_kl=0.016406 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=340000, episodic_return=[1177.4375]
+global_step=341000, episodic_return=[2236.2517]
+global_step=342000, episodic_return=[2098.0845]
+[kl-penalty] update=167 measured_kl=0.006450 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=343000, episodic_return=[1940.4619]
+global_step=344000, episodic_return=[912.5345]
+[kl-penalty] update=168 measured_kl=0.017662 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=345000, episodic_return=[2012.918]
+global_step=346000, episodic_return=[2051.914]
+SPS: 700
+global_step=347000, episodic_return=[1967.2646]
+global_step=348000, episodic_return=[717.07855]
+SPS: 700
+global_step=349000, episodic_return=[1822.8156]
+global_step=350000, episodic_return=[1942.4792]
+[kl-penalty] update=171 measured_kl=0.006204 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=351000, episodic_return=[2008.9258]
+global_step=352000, episodic_return=[1151.189]
+[kl-penalty] update=172 measured_kl=0.018448 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=353000, episodic_return=[1985.5714]
+global_step=354000, episodic_return=[1003.3155]
+SPS: 700
+global_step=355000, episodic_return=[1916.8291]
+global_step=356000, episodic_return=[2158.1335]
+SPS: 700
+global_step=357000, episodic_return=[2068.1824]
+global_step=358000, episodic_return=[2091.646]
+SPS: 700
+global_step=359000, episodic_return=[2018.3728]
+global_step=360000, episodic_return=[1931.611]
+[kl-penalty] update=176 measured_kl=0.006542 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=361000, episodic_return=[1794.1869]
+global_step=362000, episodic_return=[844.6209]
+SPS: 700
+global_step=363000, episodic_return=[2126.4038]
+global_step=364000, episodic_return=[2019.4781]
+SPS: 700
+global_step=365000, episodic_return=[2214.0938]
+global_step=366000, episodic_return=[2074.6558]
+[kl-penalty] update=179 measured_kl=0.017099 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=367000, episodic_return=[2239.6208]
+global_step=368000, episodic_return=[2027.3846]
+SPS: 700
+global_step=369000, episodic_return=[2083.8994]
+global_step=370000, episodic_return=[1595.0953]
+[kl-penalty] update=181 measured_kl=0.006382 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=371000, episodic_return=[2126.0671]
+global_step=372000, episodic_return=[2214.7446]
+[kl-penalty] update=182 measured_kl=0.015019 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=373000, episodic_return=[2296.0935]
+global_step=374000, episodic_return=[2181.9988]
+SPS: 700
+global_step=375000, episodic_return=[2111.983]
+global_step=376000, episodic_return=[234.36852]
+SPS: 700
+global_step=377000, episodic_return=[2143.2158]
+global_step=378000, episodic_return=[2286.2485]
+SPS: 700
+global_step=379000, episodic_return=[247.49982]
+global_step=380000, episodic_return=[2094.003]
+SPS: 700
+global_step=381000, episodic_return=[2458.056]
+global_step=382000, episodic_return=[1518.1334]
+SPS: 700
+global_step=383000, episodic_return=[2288.6323]
+global_step=384000, episodic_return=[2230.6726]
+global_step=385000, episodic_return=[2210.2905]
+[kl-penalty] update=188 measured_kl=0.006316 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=386000, episodic_return=[2119.6802]
+global_step=387000, episodic_return=[2152.3538]
+SPS: 700
+global_step=388000, episodic_return=[1655.9808]
+global_step=389000, episodic_return=[2197.157]
+[kl-penalty] update=190 measured_kl=0.015617 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=390000, episodic_return=[2318.0579]
+global_step=391000, episodic_return=[2229.8152]
+SPS: 700
+global_step=392000, episodic_return=[730.72455]
+global_step=393000, episodic_return=[2305.4307]
+SPS: 700
+global_step=394000, episodic_return=[2136.76]
+global_step=395000, episodic_return=[2175.47]
+SPS: 700
+global_step=396000, episodic_return=[2326.1995]
+global_step=397000, episodic_return=[1278.3079]
+[kl-penalty] update=194 measured_kl=0.006419 beta 2.000000 -> 1.000000
+SPS: 699
+global_step=398000, episodic_return=[2113.1948]
+global_step=399000, episodic_return=[2213.5188]
+SPS: 699
+global_step=400000, episodic_return=[2315.6353]
+global_step=401000, episodic_return=[2457.6226]
+SPS: 699
+global_step=402000, episodic_return=[2258.7673]
+global_step=403000, episodic_return=[2154.4263]
+SPS: 699
+global_step=404000, episodic_return=[2197.682]
+global_step=405000, episodic_return=[1187.488]
+[kl-penalty] update=198 measured_kl=0.017714 beta 1.000000 -> 2.000000
+SPS: 698
+global_step=406000, episodic_return=[1788.627]
+global_step=407000, episodic_return=[2263.504]
+SPS: 698
+global_step=408000, episodic_return=[944.9164]
+global_step=409000, episodic_return=[381.20886]
+SPS: 699
+global_step=410000, episodic_return=[2196.8777]
+global_step=411000, episodic_return=[1044.1566]
+SPS: 699
+global_step=412000, episodic_return=[2438.8706]
+global_step=413000, episodic_return=[2193.0728]
+SPS: 699
+global_step=414000, episodic_return=[2360.4626]
+global_step=415000, episodic_return=[739.04504]
+SPS: 699
+global_step=416000, episodic_return=[2377.3657]
+global_step=417000, episodic_return=[2161.7483]
+[kl-penalty] update=204 measured_kl=0.006552 beta 2.000000 -> 1.000000
+SPS: 699
+global_step=418000, episodic_return=[1189.7107]
+global_step=419000, episodic_return=[1952.9612]
+[kl-penalty] update=205 measured_kl=0.016566 beta 1.000000 -> 2.000000
+SPS: 699
+global_step=420000, episodic_return=[2279.3584]
+global_step=421000, episodic_return=[2406.5078]
+[kl-penalty] update=206 measured_kl=0.006511 beta 2.000000 -> 1.000000
+SPS: 699
+global_step=422000, episodic_return=[2406.0415]
+global_step=423000, episodic_return=[1445.4456]
+SPS: 699
+global_step=424000, episodic_return=[2498.595]
+global_step=425000, episodic_return=[2297.8032]
+[kl-penalty] update=208 measured_kl=0.017548 beta 1.000000 -> 2.000000
+SPS: 699
+global_step=426000, episodic_return=[2186.689]
+global_step=427000, episodic_return=[2375.899]
+global_step=428000, episodic_return=[2306.2654]
+[kl-penalty] update=209 measured_kl=0.006623 beta 2.000000 -> 1.000000
+SPS: 699
+global_step=429000, episodic_return=[2357.4128]
+global_step=430000, episodic_return=[2633.4326]
+SPS: 699
+global_step=431000, episodic_return=[2563.3657]
+global_step=432000, episodic_return=[647.5835]
+[kl-penalty] update=211 measured_kl=0.016058 beta 1.000000 -> 2.000000
+SPS: 699
+global_step=433000, episodic_return=[2341.8105]
+global_step=434000, episodic_return=[2230.126]
+SPS: 699
+global_step=435000, episodic_return=[2286.854]
+global_step=436000, episodic_return=[2158.866]
+[kl-penalty] update=213 measured_kl=0.005946 beta 2.000000 -> 1.000000
+SPS: 699
+global_step=437000, episodic_return=[2553.9365]
+global_step=438000, episodic_return=[2296.2485]
+[kl-penalty] update=214 measured_kl=0.016075 beta 1.000000 -> 2.000000
+SPS: 699
+global_step=439000, episodic_return=[898.7069]
+global_step=440000, episodic_return=[2343.2703]
+SPS: 699
+global_step=441000, episodic_return=[2391.5503]
+global_step=442000, episodic_return=[2288.9822]
+SPS: 699
+global_step=443000, episodic_return=[1699.0961]
+global_step=444000, episodic_return=[2501.3943]
+SPS: 699
+global_step=445000, episodic_return=[2421.6194]
+global_step=446000, episodic_return=[2306.213]
+SPS: 699
+global_step=447000, episodic_return=[2318.6978]
+global_step=448000, episodic_return=[2331.273]
+[kl-penalty] update=219 measured_kl=0.005915 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=449000, episodic_return=[2489.3257]
+global_step=450000, episodic_return=[2368.0264]
+SPS: 700
+global_step=451000, episodic_return=[1670.7517]
+global_step=452000, episodic_return=[2565.867]
+SPS: 700
+global_step=453000, episodic_return=[2034.6627]
+global_step=454000, episodic_return=[2540.3618]
+SPS: 700
+global_step=455000, episodic_return=[2488.1562]
+global_step=456000, episodic_return=[1507.2878]
+SPS: 700
+global_step=457000, episodic_return=[2182.1729]
+global_step=458000, episodic_return=[2377.088]
+SPS: 700
+global_step=459000, episodic_return=[2295.8682]
+global_step=460000, episodic_return=[2381.3013]
+SPS: 700
+global_step=461000, episodic_return=[2353.5967]
+global_step=462000, episodic_return=[2483.2844]
+SPS: 700
+global_step=463000, episodic_return=[2300.507]
+global_step=464000, episodic_return=[2490.0188]
+SPS: 700
+global_step=465000, episodic_return=[2382.49]
+global_step=466000, episodic_return=[2602.7205]
+SPS: 700
+global_step=467000, episodic_return=[2491.2346]
+global_step=468000, episodic_return=[2491.3967]
+[kl-penalty] update=229 measured_kl=0.016233 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=469000, episodic_return=[212.74187]
+global_step=470000, episodic_return=[2484.801]
+global_step=471000, episodic_return=[2492.4727]
+[kl-penalty] update=230 measured_kl=0.006336 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=472000, episodic_return=[2682.1287]
+global_step=473000, episodic_return=[648.9214]
+SPS: 700
+global_step=474000, episodic_return=[2229.7195]
+global_step=475000, episodic_return=[1819.8562]
+SPS: 700
+global_step=476000, episodic_return=[2529.7383]
+global_step=477000, episodic_return=[2648.198]
+[kl-penalty] update=233 measured_kl=0.016658 beta 1.000000 -> 2.000000
+SPS: 700
+global_step=478000, episodic_return=[2496.9583]
+global_step=479000, episodic_return=[2638.5967]
+SPS: 700
+global_step=480000, episodic_return=[878.0809]
+global_step=481000, episodic_return=[2477.8162]
+[kl-penalty] update=235 measured_kl=0.006381 beta 2.000000 -> 1.000000
+SPS: 700
+global_step=482000, episodic_return=[810.62915]
+global_step=483000, episodic_return=[2601.816]
+SPS: 700
+global_step=484000, episodic_return=[2425.7417]
+global_step=485000, episodic_return=[2435.1082]
+SPS: 700
+global_step=486000, episodic_return=[2321.7852]
+global_step=487000, episodic_return=[2629.561]
+SPS: 700
+global_step=488000, episodic_return=[2395.314]
+global_step=489000, episodic_return=[2649.3835]
+SPS: 700
+global_step=490000, episodic_return=[650.04297]
+global_step=491000, episodic_return=[887.2691]
+[kl-penalty] update=240 measured_kl=0.015091 beta 1.000000 -> 2.000000
+SPS: 701
+global_step=492000, episodic_return=[2617.4585]
+global_step=493000, episodic_return=[2535.1475]
+[kl-penalty] update=241 measured_kl=0.006267 beta 2.000000 -> 1.000000
+SPS: 701
+global_step=494000, episodic_return=[2770.8674]
+global_step=495000, episodic_return=[2670.7205]
+SPS: 701
+global_step=496000, episodic_return=[2377.4834]
+global_step=497000, episodic_return=[2651.502]
+SPS: 701
+global_step=498000, episodic_return=[1778.2087]
+global_step=499000, episodic_return=[2496.1917]
+SPS: 701
+global_step=500000, episodic_return=[967.7209]
+global_step=501000, episodic_return=[2711.558]
+[kl-penalty] update=245 measured_kl=0.015710 beta 1.000000 -> 2.000000
+SPS: 701
+global_step=502000, episodic_return=[2477.6611]
+global_step=503000, episodic_return=[724.3644]
+[kl-penalty] update=246 measured_kl=0.006382 beta 2.000000 -> 1.000000
+SPS: 701
+global_step=504000, episodic_return=[2023.2522]
+global_step=505000, episodic_return=[1802.6586]
+[kl-penalty] update=247 measured_kl=0.017585 beta 1.000000 -> 2.000000
+SPS: 701
+global_step=506000, episodic_return=[2185.7273]
+global_step=507000, episodic_return=[1952.4183]
+SPS: 701
+global_step=508000, episodic_return=[2371.6155]
+global_step=509000, episodic_return=[2569.2085]
+[kl-penalty] update=249 measured_kl=0.006464 beta 2.000000 -> 1.000000
+SPS: 701
+global_step=510000, episodic_return=[1674.0029]
+global_step=511000, episodic_return=[2612.5176]
+global_step=512000, episodic_return=[2445.2683]
+SPS: 701
+global_step=513000, episodic_return=[2480.9014]
+global_step=514000, episodic_return=[2638.079]
+SPS: 701
+global_step=515000, episodic_return=[2486.126]
+global_step=516000, episodic_return=[417.83145]
+[kl-penalty] update=252 measured_kl=0.015349 beta 1.000000 -> 2.000000
+SPS: 701
+global_step=517000, episodic_return=[2441.2117]
+global_step=518000, episodic_return=[2258.8481]
+[kl-penalty] update=253 measured_kl=0.005853 beta 2.000000 -> 1.000000
+SPS: 702
+global_step=519000, episodic_return=[1328.136]
+global_step=520000, episodic_return=[1467.0037]
+[kl-penalty] update=254 measured_kl=0.017323 beta 1.000000 -> 2.000000
+SPS: 702
+global_step=521000, episodic_return=[2696.55]
+global_step=522000, episodic_return=[2539.1023]
+[kl-penalty] update=255 measured_kl=0.006177 beta 2.000000 -> 1.000000
+SPS: 701
+global_step=523000, episodic_return=[2652.8289]
+global_step=524000, episodic_return=[2698.7883]
+SPS: 702
+global_step=525000, episodic_return=[2416.5615]
+global_step=526000, episodic_return=[782.3074]
+[kl-penalty] update=257 measured_kl=0.017788 beta 1.000000 -> 2.000000
+SPS: 702
+global_step=527000, episodic_return=[2537.0964]
+global_step=528000, episodic_return=[625.66547]
+[kl-penalty] update=258 measured_kl=0.006160 beta 2.000000 -> 1.000000
+SPS: 701
+global_step=529000, episodic_return=[2576.2017]
+global_step=530000, episodic_return=[1585.116]
+[kl-penalty] update=259 measured_kl=0.015478 beta 1.000000 -> 2.000000
+SPS: 701
+global_step=531000, episodic_return=[1317.08]
+global_step=532000, episodic_return=[2629.1711]
+[kl-penalty] update=260 measured_kl=0.005365 beta 2.000000 -> 1.000000
+SPS: 702
+global_step=533000, episodic_return=[2085.6162]
+global_step=534000, episodic_return=[2734.5308]
+[kl-penalty] update=261 measured_kl=0.016827 beta 1.000000 -> 2.000000
+SPS: 702
+global_step=535000, episodic_return=[1277.1465]
+global_step=536000, episodic_return=[953.5807]
+SPS: 702
+global_step=537000, episodic_return=[2654.8665]
+global_step=538000, episodic_return=[2627.4524]
+SPS: 702
+global_step=539000, episodic_return=[2640.92]
+global_step=540000, episodic_return=[2548.679]
+[kl-penalty] update=264 measured_kl=0.005830 beta 2.000000 -> 1.000000
+SPS: 702
+global_step=541000, episodic_return=[2462.5618]
+global_step=542000, episodic_return=[2458.4365]
+SPS: 702
+global_step=543000, episodic_return=[2723.8647]
+global_step=544000, episodic_return=[2610.2432]
+SPS: 702
+global_step=545000, episodic_return=[2349.1218]
+global_step=546000, episodic_return=[2009.9062]
+SPS: 702
+global_step=547000, episodic_return=[1505.7134]
+global_step=548000, episodic_return=[2461.7012]
+[kl-penalty] update=268 measured_kl=0.016952 beta 1.000000 -> 2.000000
+SPS: 702
+global_step=549000, episodic_return=[2791.811]
+global_step=550000, episodic_return=[2578.9355]
+[kl-penalty] update=269 measured_kl=0.006331 beta 2.000000 -> 1.000000
+SPS: 702
+global_step=551000, episodic_return=[2701.0908]
+global_step=552000, episodic_return=[2779.3608]
+SPS: 702
+global_step=553000, episodic_return=[2667.139]
+global_step=554000, episodic_return=[1945.8215]
+global_step=555000, episodic_return=[942.0326]
+SPS: 702
+global_step=556000, episodic_return=[2848.2583]
+global_step=557000, episodic_return=[2586.881]
+SPS: 702
+global_step=558000, episodic_return=[2489.3315]
+global_step=559000, episodic_return=[2767.5808]
+SPS: 702
+global_step=560000, episodic_return=[1010.0608]
+global_step=561000, episodic_return=[1651.5012]
+[kl-penalty] update=274 measured_kl=0.016558 beta 1.000000 -> 2.000000
+SPS: 702
+global_step=562000, episodic_return=[2537.5056]
+global_step=563000, episodic_return=[2646.6047]
+[kl-penalty] update=275 measured_kl=0.005285 beta 2.000000 -> 1.000000
+SPS: 702
+global_step=564000, episodic_return=[1880.2928]
+global_step=565000, episodic_return=[2518.5078]
+SPS: 703
+global_step=566000, episodic_return=[2671.1433]
+global_step=567000, episodic_return=[2835.3604]
+SPS: 703
+global_step=568000, episodic_return=[2794.846]
+global_step=569000, episodic_return=[2831.8416]
+SPS: 703
+global_step=570000, episodic_return=[2717.6392]
+global_step=571000, episodic_return=[2724.0015]
+SPS: 703
+global_step=572000, episodic_return=[2617.8677]
+global_step=573000, episodic_return=[2728.301]
+SPS: 703
+global_step=574000, episodic_return=[2711.6072]
+global_step=575000, episodic_return=[297.7957]
+SPS: 703
+global_step=576000, episodic_return=[2604.0671]
+global_step=577000, episodic_return=[2445.1638]
+SPS: 703
+global_step=578000, episodic_return=[2650.1992]
+global_step=579000, episodic_return=[1358.6671]
+SPS: 703
+global_step=580000, episodic_return=[2746.0132]
+global_step=581000, episodic_return=[1604.2714]
+SPS: 703
+global_step=582000, episodic_return=[1323.7794]
+global_step=583000, episodic_return=[2661.1711]
+SPS: 703
+global_step=584000, episodic_return=[1856.7504]
+global_step=585000, episodic_return=[2747.2122]
+SPS: 703
+global_step=586000, episodic_return=[2724.108]
+global_step=587000, episodic_return=[2797.8228]
+SPS: 703
+global_step=588000, episodic_return=[2884.4548]
+global_step=589000, episodic_return=[2633.6494]
+SPS: 703
+global_step=590000, episodic_return=[1926.3966]
+global_step=591000, episodic_return=[2849.6492]
+SPS: 703
+global_step=592000, episodic_return=[2672.5247]
+global_step=593000, episodic_return=[2402.3362]
+SPS: 703
+global_step=594000, episodic_return=[2802.5996]
+global_step=595000, episodic_return=[2840.1838]
+SPS: 703
+global_step=596000, episodic_return=[2841.5845]
+global_step=597000, episodic_return=[2650.0654]
+global_step=598000, episodic_return=[2750.2395]
+SPS: 703
+global_step=599000, episodic_return=[2730.1873]
+global_step=600000, episodic_return=[2967.8906]
+SPS: 703
+global_step=601000, episodic_return=[2589.2932]
+global_step=602000, episodic_return=[2702.3306]
+SPS: 703
+global_step=603000, episodic_return=[2611.0183]
+global_step=604000, episodic_return=[1174.1932]
+[kl-penalty] update=295 measured_kl=0.015646 beta 1.000000 -> 2.000000
+SPS: 704
+global_step=605000, episodic_return=[2942.8809]
+global_step=606000, episodic_return=[2700.1487]
+[kl-penalty] update=296 measured_kl=0.004597 beta 2.000000 -> 1.000000
+SPS: 704
+global_step=607000, episodic_return=[2793.8306]
+global_step=608000, episodic_return=[2690.9707]
+SPS: 704
+global_step=609000, episodic_return=[2718.1772]
+global_step=610000, episodic_return=[2734.4688]
+SPS: 704
+global_step=611000, episodic_return=[2609.8445]
+global_step=612000, episodic_return=[2787.1323]
+SPS: 704
+global_step=613000, episodic_return=[2671.552]
+global_step=614000, episodic_return=[2786.0786]
+SPS: 704
+global_step=615000, episodic_return=[2677.3079]
+global_step=616000, episodic_return=[2510.768]
+SPS: 704
+global_step=617000, episodic_return=[2634.0435]
+global_step=618000, episodic_return=[1083.512]
+SPS: 704
+global_step=619000, episodic_return=[1872.7848]
+global_step=620000, episodic_return=[1221.1802]
+SPS: 704
+global_step=621000, episodic_return=[2736.2168]
+global_step=622000, episodic_return=[788.4182]
+SPS: 704
+global_step=623000, episodic_return=[2840.8005]
+global_step=624000, episodic_return=[2726.9211]
+SPS: 704
+global_step=625000, episodic_return=[2706.722]
+global_step=626000, episodic_return=[2739.4668]
+SPS: 704
+global_step=627000, episodic_return=[2717.1636]
+global_step=628000, episodic_return=[1762.8436]
+SPS: 704
+global_step=629000, episodic_return=[2738.0632]
+global_step=630000, episodic_return=[2614.5193]
+SPS: 704
+global_step=631000, episodic_return=[2638.8564]
+global_step=632000, episodic_return=[975.60614]
+SPS: 704
+global_step=633000, episodic_return=[2606.3684]
+global_step=634000, episodic_return=[2751.109]
+SPS: 704
+global_step=635000, episodic_return=[2754.9958]
+global_step=636000, episodic_return=[2796.9219]
+[kl-penalty] update=311 measured_kl=0.015454 beta 1.000000 -> 2.000000
+SPS: 704
+global_step=637000, episodic_return=[2384.1338]
+global_step=638000, episodic_return=[2608.3672]
+[kl-penalty] update=312 measured_kl=0.005242 beta 2.000000 -> 1.000000
+SPS: 704
+global_step=639000, episodic_return=[2748.0955]
+global_step=640000, episodic_return=[646.4839]
+global_step=641000, episodic_return=[2713.8923]
+SPS: 704
+global_step=642000, episodic_return=[1799.2064]
+global_step=643000, episodic_return=[2842.1138]
+SPS: 704
+global_step=644000, episodic_return=[2830.3972]
+global_step=645000, episodic_return=[441.01117]
+SPS: 704
+global_step=646000, episodic_return=[2617.0059]
+global_step=647000, episodic_return=[2691.5361]
+SPS: 704
+global_step=648000, episodic_return=[2542.7898]
+global_step=649000, episodic_return=[2708.359]
+SPS: 704
+global_step=650000, episodic_return=[2726.9016]
+global_step=651000, episodic_return=[2901.3757]
+SPS: 704
+global_step=652000, episodic_return=[2897.5156]
+global_step=653000, episodic_return=[2615.4458]
+SPS: 704
+global_step=654000, episodic_return=[2835.392]
+global_step=655000, episodic_return=[2116.2852]
+SPS: 704
+global_step=656000, episodic_return=[2593.3054]
+global_step=657000, episodic_return=[2764.5476]
+SPS: 704
+global_step=658000, episodic_return=[2787.4246]
+global_step=659000, episodic_return=[2703.1587]
+SPS: 704
+global_step=660000, episodic_return=[2866.678]
+global_step=661000, episodic_return=[2688.0066]
+SPS: 704
+global_step=662000, episodic_return=[2698.5537]
+global_step=663000, episodic_return=[2782.944]
+SPS: 704
+global_step=664000, episodic_return=[2718.8645]
+global_step=665000, episodic_return=[2534.6284]
+SPS: 704
+global_step=666000, episodic_return=[3007.1113]
+global_step=667000, episodic_return=[2915.8174]
+SPS: 704
+global_step=668000, episodic_return=[2824.5093]
+global_step=669000, episodic_return=[2638.678]
+SPS: 704
+global_step=670000, episodic_return=[2780.77]
+global_step=671000, episodic_return=[2877.173]
+SPS: 705
+global_step=672000, episodic_return=[2855.5105]
+global_step=673000, episodic_return=[1817.6709]
+SPS: 705
+global_step=674000, episodic_return=[2706.9421]
+global_step=675000, episodic_return=[2687.1887]
+SPS: 705
+global_step=676000, episodic_return=[2911.8474]
+global_step=677000, episodic_return=[2876.69]
+SPS: 705
+global_step=678000, episodic_return=[2875.0842]
+global_step=679000, episodic_return=[2717.7332]
+SPS: 705
+global_step=680000, episodic_return=[2798.4749]
+global_step=681000, episodic_return=[2778.054]
+SPS: 705
+global_step=682000, episodic_return=[2241.8677]
+global_step=683000, episodic_return=[2799.1938]
+global_step=684000, episodic_return=[2980.6199]
+SPS: 705
+global_step=685000, episodic_return=[2871.08]
+global_step=686000, episodic_return=[2643.182]
+SPS: 705
+global_step=687000, episodic_return=[2953.4417]
+global_step=688000, episodic_return=[2803.1443]
+SPS: 705
+global_step=689000, episodic_return=[2761.2737]
+global_step=690000, episodic_return=[2845.0146]
+SPS: 705
+global_step=691000, episodic_return=[2804.012]
+global_step=692000, episodic_return=[727.20416]
+SPS: 705
+global_step=693000, episodic_return=[2854.2473]
+global_step=694000, episodic_return=[2899.882]
+SPS: 705
+global_step=695000, episodic_return=[2977.2034]
+global_step=696000, episodic_return=[2834.0356]
+SPS: 705
+global_step=697000, episodic_return=[1142.6202]
+global_step=698000, episodic_return=[2760.856]
+SPS: 705
+global_step=699000, episodic_return=[2748.2979]
+global_step=700000, episodic_return=[3108.2158]
+SPS: 705
+global_step=701000, episodic_return=[2752.7078]
+global_step=702000, episodic_return=[2859.2393]
+SPS: 705
+global_step=703000, episodic_return=[2889.8186]
+global_step=704000, episodic_return=[3163.0386]
+SPS: 705
+global_step=705000, episodic_return=[518.5667]
+global_step=706000, episodic_return=[2432.6355]
+SPS: 705
+global_step=707000, episodic_return=[3020.9683]
+global_step=708000, episodic_return=[2621.0977]
+SPS: 705
+global_step=709000, episodic_return=[638.5305]
+global_step=710000, episodic_return=[2852.2231]
+SPS: 705
+global_step=711000, episodic_return=[385.3806]
+global_step=712000, episodic_return=[2737.2927]
+SPS: 705
+global_step=713000, episodic_return=[2826.2249]
+global_step=714000, episodic_return=[3172.354]
+SPS: 705
+global_step=715000, episodic_return=[2909.1294]
+global_step=716000, episodic_return=[3029.8132]
+SPS: 705
+global_step=717000, episodic_return=[2981.8325]
+global_step=718000, episodic_return=[2908.3264]
+SPS: 705
+global_step=719000, episodic_return=[2894.7395]
+global_step=720000, episodic_return=[2786.941]
+SPS: 705
+global_step=721000, episodic_return=[2773.038]
+global_step=722000, episodic_return=[2827.9016]
+SPS: 705
+global_step=723000, episodic_return=[2856.7983]
+global_step=724000, episodic_return=[2951.3733]
+SPS: 705
+global_step=725000, episodic_return=[2920.32]
+global_step=726000, episodic_return=[2725.281]
+global_step=727000, episodic_return=[2114.901]
+SPS: 705
+global_step=728000, episodic_return=[3006.1396]
+global_step=729000, episodic_return=[2600.9426]
+SPS: 705
+global_step=730000, episodic_return=[2979.215]
+global_step=731000, episodic_return=[2859.898]
+SPS: 705
+global_step=732000, episodic_return=[2972.5173]
+global_step=733000, episodic_return=[3040.0452]
+SPS: 705
+global_step=734000, episodic_return=[2892.56]
+global_step=735000, episodic_return=[2689.0325]
+SPS: 705
+global_step=736000, episodic_return=[2828.652]
+global_step=737000, episodic_return=[2810.602]
+SPS: 705
+global_step=738000, episodic_return=[2885.8086]
+global_step=739000, episodic_return=[2995.711]
+[kl-penalty] update=361 measured_kl=0.006545 beta 1.000000 -> 0.500000
+SPS: 705
+global_step=740000, episodic_return=[2900.8835]
+global_step=741000, episodic_return=[2925.6902]
+[kl-penalty] update=362 measured_kl=0.020905 beta 0.500000 -> 1.000000
+SPS: 705
+global_step=742000, episodic_return=[2896.9304]
+global_step=743000, episodic_return=[2475.0115]
+SPS: 705
+global_step=744000, episodic_return=[2673.2688]
+global_step=745000, episodic_return=[3054.0686]
+SPS: 706
+global_step=746000, episodic_return=[2699.5276]
+global_step=747000, episodic_return=[2797.4038]
+SPS: 706
+global_step=748000, episodic_return=[2846.9753]
+global_step=749000, episodic_return=[2799.7979]
+SPS: 705
+global_step=750000, episodic_return=[2836.7068]
+global_step=751000, episodic_return=[2763.3008]
+SPS: 705
+global_step=752000, episodic_return=[1184.6613]
+global_step=753000, episodic_return=[2900.4055]
+[kl-penalty] update=368 measured_kl=0.006020 beta 1.000000 -> 0.500000
+SPS: 705
+global_step=754000, episodic_return=[2911.5967]
+global_step=755000, episodic_return=[2668.0874]
+[kl-penalty] update=369 measured_kl=0.017585 beta 0.500000 -> 1.000000
+SPS: 706
+global_step=756000, episodic_return=[3066.9402]
+global_step=757000, episodic_return=[2970.25]
+SPS: 706
+global_step=758000, episodic_return=[3031.135]
+global_step=759000, episodic_return=[2756.5706]
+SPS: 706
+global_step=760000, episodic_return=[2946.1238]
+global_step=761000, episodic_return=[2858.4102]
+SPS: 706
+global_step=762000, episodic_return=[2858.101]
+global_step=763000, episodic_return=[921.9168]
+SPS: 706
+global_step=764000, episodic_return=[2867.1355]
+global_step=765000, episodic_return=[3059.562]
+SPS: 706
+global_step=766000, episodic_return=[3058.806]
+global_step=767000, episodic_return=[2837.8333]
+global_step=768000, episodic_return=[3018.3174]
+SPS: 706
+global_step=769000, episodic_return=[2941.8591]
+global_step=770000, episodic_return=[954.49084]
+SPS: 706
+global_step=771000, episodic_return=[2729.6562]
+global_step=772000, episodic_return=[2229.716]
+SPS: 706
+global_step=773000, episodic_return=[2846.3896]
+global_step=774000, episodic_return=[2950.5107]
+SPS: 705
+global_step=775000, episodic_return=[3023.4626]
+global_step=776000, episodic_return=[2892.9827]
+[kl-penalty] update=379 measured_kl=0.006421 beta 1.000000 -> 0.500000
+SPS: 705
+global_step=777000, episodic_return=[3010.9067]
+global_step=778000, episodic_return=[3064.6543]
+[kl-penalty] update=380 measured_kl=0.024245 beta 0.500000 -> 1.000000
+SPS: 705
+global_step=779000, episodic_return=[1174.2231]
+global_step=780000, episodic_return=[2833.309]
+SPS: 705
+global_step=781000, episodic_return=[3152.0417]
+global_step=782000, episodic_return=[2859.955]
+SPS: 706
+global_step=783000, episodic_return=[3068.8718]
+global_step=784000, episodic_return=[2821.285]
+SPS: 706
+global_step=785000, episodic_return=[2982.6912]
+global_step=786000, episodic_return=[2969.5305]
+SPS: 706
+global_step=787000, episodic_return=[3038.3538]
+global_step=788000, episodic_return=[2865.3682]
+SPS: 706
+global_step=789000, episodic_return=[1976.6543]
+global_step=790000, episodic_return=[3152.7747]
+SPS: 706
+global_step=791000, episodic_return=[3082.5247]
+global_step=792000, episodic_return=[2972.8577]
+[kl-penalty] update=387 measured_kl=0.006149 beta 1.000000 -> 0.500000
+SPS: 706
+global_step=793000, episodic_return=[3014.4297]
+global_step=794000, episodic_return=[3104.3755]
+[kl-penalty] update=388 measured_kl=0.016910 beta 0.500000 -> 1.000000
+SPS: 706
+global_step=795000, episodic_return=[3044.3713]
+global_step=796000, episodic_return=[3218.0405]
+[kl-penalty] update=389 measured_kl=0.005243 beta 1.000000 -> 0.500000
+SPS: 706
+global_step=797000, episodic_return=[3159.6848]
+global_step=798000, episodic_return=[3096.238]
+[kl-penalty] update=390 measured_kl=0.016692 beta 0.500000 -> 1.000000
+SPS: 706
+global_step=799000, episodic_return=[735.9852]
+global_step=800000, episodic_return=[3108.7136]
+SPS: 706
+global_step=801000, episodic_return=[2980.7925]
+global_step=802000, episodic_return=[2872.6726]
+SPS: 706
+global_step=803000, episodic_return=[2884.6184]
+global_step=804000, episodic_return=[3059.2947]
+SPS: 706
+global_step=805000, episodic_return=[2933.923]
+global_step=806000, episodic_return=[2697.6785]
+SPS: 706
+global_step=807000, episodic_return=[2889.9084]
+global_step=808000, episodic_return=[3019.4778]
+[kl-penalty] update=395 measured_kl=0.005990 beta 1.000000 -> 0.500000
+SPS: 706
+global_step=809000, episodic_return=[3042.185]
+global_step=810000, episodic_return=[2919.427]
+global_step=811000, episodic_return=[3010.3242]
+[kl-penalty] update=396 measured_kl=0.016712 beta 0.500000 -> 1.000000
+SPS: 706
+global_step=812000, episodic_return=[3037.459]
+global_step=813000, episodic_return=[3195.9294]
+[kl-penalty] update=397 measured_kl=0.005767 beta 1.000000 -> 0.500000
+SPS: 706
+global_step=814000, episodic_return=[2904.654]
+global_step=815000, episodic_return=[2970.0303]
+SPS: 706
+global_step=816000, episodic_return=[3003.3323]
+global_step=817000, episodic_return=[878.3913]
+SPS: 706
+global_step=818000, episodic_return=[2920.3816]
+global_step=819000, episodic_return=[2846.543]
+SPS: 706
+global_step=820000, episodic_return=[1906.9795]
+global_step=821000, episodic_return=[3076.038]
+SPS: 706
+global_step=822000, episodic_return=[2922.111]
+global_step=823000, episodic_return=[3193.67]
+SPS: 706
+global_step=824000, episodic_return=[3124.117]
+global_step=825000, episodic_return=[2987.664]
+[kl-penalty] update=403 measured_kl=0.015803 beta 0.500000 -> 1.000000
+SPS: 706
+global_step=826000, episodic_return=[2056.8445]
+global_step=827000, episodic_return=[2992.0984]
+[kl-penalty] update=404 measured_kl=0.004644 beta 1.000000 -> 0.500000
+SPS: 706
+global_step=828000, episodic_return=[2730.555]
+global_step=829000, episodic_return=[2997.4963]
+[kl-penalty] update=405 measured_kl=0.018346 beta 0.500000 -> 1.000000
+SPS: 706
+global_step=830000, episodic_return=[3080.3394]
+global_step=831000, episodic_return=[3005.226]
+[kl-penalty] update=406 measured_kl=0.005636 beta 1.000000 -> 0.500000
+SPS: 706
+global_step=832000, episodic_return=[2985.447]
+global_step=833000, episodic_return=[2921.1313]
+SPS: 706
+global_step=834000, episodic_return=[2905.244]
+global_step=835000, episodic_return=[2080.288]
+SPS: 707
+global_step=836000, episodic_return=[2866.5962]
+global_step=837000, episodic_return=[3084.5466]
+[kl-penalty] update=409 measured_kl=0.016714 beta 0.500000 -> 1.000000
+SPS: 707
+global_step=838000, episodic_return=[2974.4983]
+global_step=839000, episodic_return=[3122.0398]
+[kl-penalty] update=410 measured_kl=0.004928 beta 1.000000 -> 0.500000
+SPS: 707
+global_step=840000, episodic_return=[3255.6763]
+global_step=841000, episodic_return=[3084.181]
+SPS: 707
+global_step=842000, episodic_return=[3017.936]
+global_step=843000, episodic_return=[3044.242]
+SPS: 707
+global_step=844000, episodic_return=[2971.9114]
+global_step=845000, episodic_return=[2899.4275]
+[kl-penalty] update=413 measured_kl=0.015542 beta 0.500000 -> 1.000000
+SPS: 707
+global_step=846000, episodic_return=[2974.6396]
+global_step=847000, episodic_return=[3152.2449]
+[kl-penalty] update=414 measured_kl=0.005039 beta 1.000000 -> 0.500000
+SPS: 707
+global_step=848000, episodic_return=[2949.1243]
+global_step=849000, episodic_return=[2962.6895]
+SPS: 707
+global_step=850000, episodic_return=[3133.2554]
+global_step=851000, episodic_return=[3059.3525]
+SPS: 707
+global_step=852000, episodic_return=[3033.8733]
+global_step=853000, episodic_return=[3054.4712]
+global_step=854000, episodic_return=[2696.6226]
+SPS: 707
+global_step=855000, episodic_return=[3060.016]
+global_step=856000, episodic_return=[3007.834]
+SPS: 707
+global_step=857000, episodic_return=[2996.141]
+global_step=858000, episodic_return=[2951.1877]
+[kl-penalty] update=419 measured_kl=0.015077 beta 0.500000 -> 1.000000
+SPS: 707
+global_step=859000, episodic_return=[3262.713]
+global_step=860000, episodic_return=[3014.955]
+[kl-penalty] update=420 measured_kl=0.003786 beta 1.000000 -> 0.500000
+SPS: 707
+global_step=861000, episodic_return=[3013.0713]
+global_step=862000, episodic_return=[3024.5725]
+SPS: 707
+global_step=863000, episodic_return=[2480.6748]
+global_step=864000, episodic_return=[2987.1548]
+SPS: 707
+global_step=865000, episodic_return=[3119.6936]
+global_step=866000, episodic_return=[3064.7886]
+[kl-penalty] update=423 measured_kl=0.018419 beta 0.500000 -> 1.000000
+SPS: 707
+global_step=867000, episodic_return=[3210.3103]
+global_step=868000, episodic_return=[455.1904]
+SPS: 707
+global_step=869000, episodic_return=[3105.0579]
+global_step=870000, episodic_return=[3097.42]
+[kl-penalty] update=425 measured_kl=0.006043 beta 1.000000 -> 0.500000
+SPS: 707
+global_step=871000, episodic_return=[3160.4995]
+global_step=872000, episodic_return=[3122.9976]
+SPS: 707
+global_step=873000, episodic_return=[2834.7002]
+global_step=874000, episodic_return=[3059.004]
+SPS: 707
+global_step=875000, episodic_return=[2045.7632]
+global_step=876000, episodic_return=[2992.9526]
+SPS: 707
+global_step=877000, episodic_return=[2994.3396]
+global_step=878000, episodic_return=[3142.7268]
+SPS: 707
+global_step=879000, episodic_return=[2915.8442]
+global_step=880000, episodic_return=[2942.736]
+SPS: 707
+global_step=881000, episodic_return=[2826.185]
+global_step=882000, episodic_return=[3062.566]
+SPS: 707
+global_step=883000, episodic_return=[2029.6061]
+global_step=884000, episodic_return=[2999.7937]
+SPS: 707
+global_step=885000, episodic_return=[1992.9873]
+global_step=886000, episodic_return=[3034.5393]
+[kl-penalty] update=433 measured_kl=0.005186 beta 0.500000 -> 0.250000
+SPS: 707
+global_step=887000, episodic_return=[2096.405]
+global_step=888000, episodic_return=[2916.609]
+[kl-penalty] update=434 measured_kl=0.034899 beta 0.250000 -> 0.500000
+SPS: 707
+global_step=889000, episodic_return=[2993.534]
+global_step=890000, episodic_return=[748.2326]
+SPS: 707
+global_step=891000, episodic_return=[3077.199]
+global_step=892000, episodic_return=[3049.7703]
+SPS: 707
+global_step=893000, episodic_return=[2947.6086]
+global_step=894000, episodic_return=[3092.159]
+SPS: 707
+global_step=895000, episodic_return=[1554.0806]
+global_step=896000, episodic_return=[2983.4282]
+global_step=897000, episodic_return=[3134.1062]
+[kl-penalty] update=438 measured_kl=0.005718 beta 0.500000 -> 0.250000
+SPS: 707
+global_step=898000, episodic_return=[3061.2]
+global_step=899000, episodic_return=[3145.693]
+SPS: 707
+global_step=900000, episodic_return=[3105.6533]
+global_step=901000, episodic_return=[891.4402]
+SPS: 708
+global_step=902000, episodic_return=[3037.39]
+global_step=903000, episodic_return=[3160.8997]
+[kl-penalty] update=441 measured_kl=0.015043 beta 0.250000 -> 0.500000
+SPS: 708
+global_step=904000, episodic_return=[2936.698]
+global_step=905000, episodic_return=[3107.2896]
+SPS: 708
+global_step=906000, episodic_return=[3074.4592]
+global_step=907000, episodic_return=[2938.4749]
+SPS: 708
+global_step=908000, episodic_return=[3330.4233]
+global_step=909000, episodic_return=[3001.1084]
+SPS: 708
+global_step=910000, episodic_return=[2937.9058]
+global_step=911000, episodic_return=[3013.351]
+SPS: 708
+global_step=912000, episodic_return=[3038.206]
+global_step=913000, episodic_return=[2933.632]
+SPS: 708
+global_step=914000, episodic_return=[3030.2192]
+global_step=915000, episodic_return=[3043.2893]
+[kl-penalty] update=447 measured_kl=0.005704 beta 0.500000 -> 0.250000
+SPS: 707
+global_step=916000, episodic_return=[2897.4517]
+global_step=917000, episodic_return=[3042.1477]
+SPS: 708
+global_step=918000, episodic_return=[3079.1514]
+global_step=919000, episodic_return=[3145.5945]
+SPS: 707
+global_step=920000, episodic_return=[606.78577]
+global_step=921000, episodic_return=[3082.8132]
+SPS: 707
+global_step=922000, episodic_return=[3045.136]
+global_step=923000, episodic_return=[2904.819]
+SPS: 707
+global_step=924000, episodic_return=[2812.911]
+global_step=925000, episodic_return=[2823.7827]
+SPS: 707
+global_step=926000, episodic_return=[2810.2866]
+global_step=927000, episodic_return=[3031.241]
+SPS: 707
+global_step=928000, episodic_return=[2790.054]
+global_step=929000, episodic_return=[3069.7197]
+SPS: 707
+global_step=930000, episodic_return=[3067.8936]
+global_step=931000, episodic_return=[559.06213]
+[kl-penalty] update=455 measured_kl=0.006305 beta 0.250000 -> 0.125000
+SPS: 708
+global_step=932000, episodic_return=[2846.5024]
+global_step=933000, episodic_return=[3014.3171]
+SPS: 708
+global_step=934000, episodic_return=[3205.361]
+global_step=935000, episodic_return=[2952.3816]
+[kl-penalty] update=457 measured_kl=0.017286 beta 0.125000 -> 0.250000
+SPS: 708
+global_step=936000, episodic_return=[3094.7761]
+global_step=937000, episodic_return=[2940.3164]
+SPS: 708
+global_step=938000, episodic_return=[2968.5156]
+global_step=939000, episodic_return=[2990.5344]
+global_step=940000, episodic_return=[2989.4285]
+SPS: 708
+global_step=941000, episodic_return=[3179.088]
+global_step=942000, episodic_return=[3265.4578]
+[kl-penalty] update=460 measured_kl=0.003663 beta 0.250000 -> 0.125000
+SPS: 708
+global_step=943000, episodic_return=[3015.6492]
+global_step=944000, episodic_return=[2940.5828]
+SPS: 708
+global_step=945000, episodic_return=[1851.1288]
+global_step=946000, episodic_return=[1256.9832]
+SPS: 708
+global_step=947000, episodic_return=[3090.5085]
+global_step=948000, episodic_return=[2733.833]
+SPS: 708
+global_step=949000, episodic_return=[3217.5225]
+global_step=950000, episodic_return=[2774.8103]
+SPS: 708
+global_step=951000, episodic_return=[3081.8652]
+global_step=952000, episodic_return=[762.08655]
+[kl-penalty] update=465 measured_kl=0.006359 beta 0.125000 -> 0.062500
+SPS: 708
+global_step=953000, episodic_return=[3107.0928]
+global_step=954000, episodic_return=[2953.9675]
+[kl-penalty] update=466 measured_kl=0.005183 beta 0.062500 -> 0.031250
+SPS: 708
+global_step=955000, episodic_return=[3039.9326]
+global_step=956000, episodic_return=[2975.9722]
+[kl-penalty] update=467 measured_kl=0.005272 beta 0.031250 -> 0.015625
+SPS: 708
+global_step=957000, episodic_return=[2932.1736]
+global_step=958000, episodic_return=[2059.9849]
+[kl-penalty] update=468 measured_kl=0.004251 beta 0.015625 -> 0.007812
+SPS: 708
+global_step=959000, episodic_return=[2723.2236]
+global_step=960000, episodic_return=[3102.9924]
+SPS: 708
+global_step=961000, episodic_return=[2084.9893]
+global_step=962000, episodic_return=[3057.9507]
+[kl-penalty] update=470 measured_kl=0.003076 beta 0.007812 -> 0.003906
+SPS: 708
+global_step=963000, episodic_return=[3023.3132]
+global_step=964000, episodic_return=[1767.9928]
+[kl-penalty] update=471 measured_kl=0.015752 beta 0.003906 -> 0.007812
+SPS: 708
+global_step=965000, episodic_return=[1737.5558]
+global_step=966000, episodic_return=[2820.3367]
+SPS: 708
+global_step=967000, episodic_return=[3092.0293]
+global_step=968000, episodic_return=[448.838]
+[kl-penalty] update=473 measured_kl=0.002361 beta 0.007812 -> 0.003906
+SPS: 708
+global_step=969000, episodic_return=[2812.1868]
+global_step=970000, episodic_return=[697.02484]
+[kl-penalty] update=474 measured_kl=0.001960 beta 0.003906 -> 0.001953
+SPS: 708
+global_step=971000, episodic_return=[3027.1416]
+global_step=972000, episodic_return=[3191.2292]
+[kl-penalty] update=475 measured_kl=0.001866 beta 0.001953 -> 0.000977
+SPS: 708
+global_step=973000, episodic_return=[3164.6306]
+global_step=974000, episodic_return=[3149.5793]
+[kl-penalty] update=476 measured_kl=0.001915 beta 0.000977 -> 0.000488
+SPS: 708
+global_step=975000, episodic_return=[1945.0299]
+global_step=976000, episodic_return=[3116.1902]
+[kl-penalty] update=477 measured_kl=0.002542 beta 0.000488 -> 0.000244
+SPS: 709
+global_step=977000, episodic_return=[3103.8289]
+global_step=978000, episodic_return=[2896.4927]
+[kl-penalty] update=478 measured_kl=0.000794 beta 0.000244 -> 0.000122
+SPS: 709
+global_step=979000, episodic_return=[3081.8176]
+global_step=980000, episodic_return=[2679.9062]
+[kl-penalty] update=479 measured_kl=0.002428 beta 0.000122 -> 0.000061
+SPS: 709
+global_step=981000, episodic_return=[2876.0415]
+global_step=982000, episodic_return=[3030.1997]
+global_step=983000, episodic_return=[2891.1882]
+[kl-penalty] update=480 measured_kl=0.001029 beta 0.000061 -> 0.000031
+SPS: 709
+global_step=984000, episodic_return=[2935.4556]
+global_step=985000, episodic_return=[3000.214]
+[kl-penalty] update=481 measured_kl=0.001386 beta 0.000031 -> 0.000015
+SPS: 709
+global_step=986000, episodic_return=[3054.4463]
+global_step=987000, episodic_return=[3124.3633]
+[kl-penalty] update=482 measured_kl=0.000552 beta 0.000015 -> 0.000008
+SPS: 709
+global_step=988000, episodic_return=[653.8685]
+global_step=989000, episodic_return=[2975.592]
+[kl-penalty] update=483 measured_kl=0.000548 beta 0.000008 -> 0.000004
+SPS: 709
+global_step=990000, episodic_return=[3007.5852]
+global_step=991000, episodic_return=[3208.646]
+[kl-penalty] update=484 measured_kl=0.000415 beta 0.000004 -> 0.000002
+SPS: 709
+global_step=992000, episodic_return=[2758.8794]
+global_step=993000, episodic_return=[3237.7324]
+[kl-penalty] update=485 measured_kl=0.000486 beta 0.000002 -> 0.000001
+SPS: 709
+global_step=994000, episodic_return=[1967.7563]
+global_step=995000, episodic_return=[2410.5735]
+[kl-penalty] update=486 measured_kl=0.000111 beta 0.000001 -> 0.000000
+SPS: 709
+global_step=996000, episodic_return=[3145.9993]
+global_step=997000, episodic_return=[883.28357]
+[kl-penalty] update=487 measured_kl=0.000059 beta 0.000000 -> 0.000000
+SPS: 709
+global_step=998000, episodic_return=[3075.17]
+global_step=999000, episodic_return=[3001.109]
+[kl-penalty] update=488 measured_kl=0.000109 beta 0.000000 -> 0.000000
+SPS: 709
+global_step=1000000, episodic_return=[3241.332]
+[kl-penalty] update=489 measured_kl=0.000013 beta 0.000000 -> 0.000000
+SPS: 709

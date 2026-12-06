@@ -130,3 +130,23 @@ completed 36-run W5 sweep on `origin/main`:
   artifacts.
 
 Human review/sign-off: pending.
+
+## 2026-12-06: W6 controlled attribution experiments (A1 + A2)
+
+At 张崇彬's (2260032166) request, an AI assistant audited the W3 `adaptiveKL`
+implementation, identified the `torch.no_grad()` detachment bug, and executed
+both W6 controlled attribution sets on the W3 host under `experiments/w6/`:
+
+- fixed `src/ppo_continuous_action.py` (`surrogate == "kl-penalty"` branch only)
+  to compute `kl_penalty` with gradients enabled, and added
+  `test_kl_penalty_backpropagates_beta_gradient` in `tests/test_pipeline.py`;
+- authored `scripts/run_w6.py`, `scripts/summarize_w6.py`, and
+  `scripts/plot_w6.py`, and ran all 27 1M-step runs (9 A1 `adaptiveKL --label klfix`
+  runs + 18 A2 `clip0.2 --norm-adv false` `K ∈ {1, 10}` runs) after verifying
+  smoke probes;
+- generated `logs/w6_attribution_summary.json`, `figures/w6_klfix_c1.png`,
+  `figures/w6_norm_adv_c2.png`, and `docs/w6_attribution.md`, and updated
+  `MODIFICATIONS.md` and `docs/deviations.md` (leaving `docs/report.md` untouched
+  for the B-half).
+
+Human review/sign-off: pending.

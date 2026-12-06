@@ -1,0 +1,42 @@
+{
+  "updated": "2026-12-06T14:20:30",
+  "a1_run_ids": [
+    "20261206-131119-745151_HalfCheetah-v4_seed2_adaptiveKL_klfix_full",
+    "20261206-131119-754818_HalfCheetah-v4_seed1_adaptiveKL_klfix_full",
+    "20261206-131119-755505_HalfCheetah-v4_seed0_adaptiveKL_klfix_full",
+    "20261206-131119-755505_Hopper-v4_seed1_adaptiveKL_klfix_full",
+    "20261206-131119-755505_Walker2d-v4_seed2_adaptiveKL_klfix_full",
+    "20261206-131119-771869_Hopper-v4_seed2_adaptiveKL_klfix_full",
+    "20261206-131119-771869_Walker2d-v4_seed0_adaptiveKL_klfix_full",
+    "20261206-131119-771869_Walker2d-v4_seed1_adaptiveKL_klfix_full",
+    "20261206-131119-782245_Hopper-v4_seed0_adaptiveKL_klfix_full"
+  ],
+  "a2_run_ids": [
+    "20261206-133654-683868_HalfCheetah-v4_seed1_clip0.2_nonorm-k1_full",
+    "20261206-133654-704113_HalfCheetah-v4_seed2_clip0.2_nonorm-k1_full",
+    "20261206-133654-707697_Hopper-v4_seed2_clip0.2_nonorm-k1_full",
+    "20261206-133654-710072_HalfCheetah-v4_seed0_clip0.2_nonorm-k1_full",
+    "20261206-133654-716438_Hopper-v4_seed1_clip0.2_nonorm-k1_full",
+    "20261206-133654-716438_Walker2d-v4_seed1_clip0.2_nonorm-k1_full",
+    "20261206-133654-717442_Hopper-v4_seed0_clip0.2_nonorm-k1_full",
+    "20261206-133654-718614_Walker2d-v4_seed0_clip0.2_nonorm-k1_full",
+    "20261206-133654-724047_Walker2d-v4_seed2_clip0.2_nonorm-k1_full",
+    "20261206-135317-986023_HalfCheetah-v4_seed0_clip0.2_nonorm-k10_full",
+    "20261206-135322-091847_HalfCheetah-v4_seed1_clip0.2_nonorm-k10_full",
+    "20261206-135329-555466_HalfCheetah-v4_seed2_clip0.2_nonorm-k10_full",
+    "20261206-135444-729432_Hopper-v4_seed0_clip0.2_nonorm-k10_full",
+    "20261206-135450-408620_Hopper-v4_seed1_clip0.2_nonorm-k10_full",
+    "20261206-135451-979264_Hopper-v4_seed2_clip0.2_nonorm-k10_full",
+    "20261206-135503-495741_Walker2d-v4_seed0_clip0.2_nonorm-k10_full",
+    "20261206-135506-487674_Walker2d-v4_seed1_clip0.2_nonorm-k10_full",
+    "20261206-135511-757528_Walker2d-v4_seed2_clip0.2_nonorm-k10_full"
+  ],
+  "steps_per_run": 1000000,
+  "threads_per_run": 1,
+  "jobs": 9,
+  "last_part": "a2",
+  "reused_count": 0,
+  "launched_count": 18,
+  "last_wall_time_s": 2615.8,
+  "status": "verified"
+}

@@ -329,9 +329,11 @@ if __name__ == "__main__":
                 entropy_loss = entropy.mean()
                 loss = pg_loss - args.ent_coef * entropy_loss + v_loss * args.vf_coef
                 if args.surrogate == "kl-penalty":
-                    # [REPRO] W3：论文式(4) 的罚项 —— 目标项减去 beta·KL。
-                    # 最小化 loss 等价于最大化「目标 − beta·KL」。
-                    loss = loss + kl_coef * approx_kl
+                    # [REPRO] W6 fix: approx_kl above is computed under torch.no_grad()
+                    # for logging/early-stopping, which detached the W3 KL penalty from
+                    # autograd. Recompute the same k3 estimator with gradients enabled.
+                    kl_penalty = ((ratio - 1) - logratio).mean()
+                    loss = loss + kl_coef * kl_penalty
 
                 optimizer.zero_grad()
                 loss.backward()

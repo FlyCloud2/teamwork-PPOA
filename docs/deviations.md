@@ -81,3 +81,13 @@ Repeated advantage normalization remains coupled to K, as declared in W4.
 Generated results are descriptive evidence from three seeds, not significance tests
 or a claim of a universally optimal K. `scripts/report_kscan.py` rebuilds the result
 note and report §3.4 only after the full sweep passes verification.
+
+## W6 additions (Controlled attribution reruns, 2026-12-06)
+
+| Item | Previous / reference setting | Setting used | Reason / consequence |
+|---|---|---|---|
+| A1 KL-penalty autograd fix | W3 added `kl_coef * approx_kl`, where `approx_kl` was computed inside `torch.no_grad()` | Recompute `kl_penalty = ((ratio - 1) - logratio).mean()` with autograd enabled when `surrogate == "kl-penalty"` | Corrects W3's zero-gradient bug (which caused beta to diverge and all three beta caps to be identical). The `clip` path is untouched; historical W2/W4/W5 runs retain their original source hashes. |
+| A1 execution host & root | W3 C1 ran on Ryzen 7 5800H (16 logical CPUs, Windows build 26100, Python 3.10.21, `torch 2.4.1+cpu`) | Re-run `adaptiveKL` (9 runs, `--label klfix`) on the exact same W3 host inside `experiments/w6/` | Enables a direct same-host before/after comparison against W3 `clip0.2`, W3 broken `adaptiveKL`, and W3 `noclip` without mutating W3 evidence. |
+| A2 advantage normalization ablation | C2 (`W4`) and K-scan (`W5`) used `--norm-adv true` (per-minibatch advantage normalization each epoch) | Run `clip0.2` with `--norm-adv false` for `K ∈ {1, 10}` (18 runs, `--label nonorm-k1` / `nonorm-k10`) in `experiments/w6/` | Isolates repeated optimizer passes from repeated per-minibatch advantage normalization on one host, confirming K = 10 still wins 3/3 tasks (8/9 paired seeds) when normalization is disabled. |
+
+W6 results are aggregated by `scripts/summarize_w6.py` into `logs/w6_attribution_summary.json` and documented in `docs/w6_attribution.md`.

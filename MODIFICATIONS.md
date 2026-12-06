@@ -103,6 +103,27 @@ same variant cannot be confused in `runs/`:
 Every W4 run records their SHA-256 in `config.json`; the values match the
 delivered files, so the executed trainer is the reviewed one.
 
+## W6 changes (2026-12-06)
+
+W6 isolates and fixes the root cause of W3's `adaptiveKL` degeneration:
+
+1. **Fix `torch.no_grad()` detachment in `src/ppo_continuous_action.py`**:
+   In W3, `approx_kl` was computed inside `with torch.no_grad():` for logging,
+   so `loss = loss + kl_coef * approx_kl` carried zero gradient into
+   backpropagation. Under `args.surrogate == "kl-penalty"`, W6 recomputes the
+   same k3 estimator (`kl_penalty = ((ratio - 1) - logratio).mean()`) with
+   gradients enabled and adds `kl_coef * kl_penalty` to `loss`.
+2. **Clipped surrogate path unchanged**: `args.surrogate == "clip"` (`clip0.2`,
+   `noclip`, `kl-early-stop`, `custom`) is untouched. Historical W2/W4/W5 runs
+   were executed before this fix and preserve their pre-W6 source hashes in
+   their own `config.json` files.
+3. **Regression test**: `tests/test_pipeline.py` adds
+   `test_kl_penalty_backpropagates_beta_gradient` verifying that changing
+   `--kl-coef` (1.0 vs 100.0) changes optimization updates.
+4. **W6 attribution scripts**: `scripts/run_w6.py`, `scripts/summarize_w6.py`,
+   and `scripts/plot_w6.py` run, validate, aggregate, and plot A1/A2 inside
+   `experiments/w6/` without altering `runs/` or `experiments/w5/`.
+
 ## Reproduce the upstream audit
 
 Run from the repository root with the tested Python environment:
